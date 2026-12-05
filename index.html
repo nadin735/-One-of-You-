@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One of You, dein Krimi-Abend mit Raumcode</title>
+<meta name="description" content="Murder Mystery für 5 bis 20 Spieler: Raum mit Code erstellen, Figuren verteilen, gemeinsam den Mörder finden.">
+<style>
+:root{--bg:#0b0707;--panel:#160c0c;--line:#3b1b1a;--text:#f0e7d8;--muted:#a8978a;--accent:#b3262a;--accent-d:#7d1519;--ok:#7fae8a;--warn:#d4af5a;--gold:#d4af5a;--gold-l:#f0d58a;--gold-d:#8a6a24;--red-d:#4a0b0e;
+--head:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body)}
+a{color:var(--text)}#app{max-width:720px;margin:0 auto;padding:18px 18px 100px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;margin:0 0 .5em}
+h1{font-size:2.4rem;letter-spacing:-.01em}h2{font-size:1.5rem}h3{font-size:1.1rem}p{margin:0 0 1em}
+.muted{color:var(--muted)}.small{font-size:.88rem}.mono{font-family:var(--mono)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 0 20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.25rem;text-decoration:none}.brand b{color:var(--accent)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:12px 16px;border-radius:6px;text-decoration:none;display:inline-block;text-align:center;min-height:46px}
+button:hover,.btn:hover{border-color:#4a5156}button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:var(--accent-d)}button.big{width:100%;min-height:62px;font-size:1.15rem;font-family:var(--head)}
+button.ghost{background:transparent}button.small,.btn.small{padding:8px 12px;min-height:38px;font-size:.9rem}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+input,select{font:inherit;width:100%;background:#0e1011;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:block;font-size:.88rem;color:var(--muted);margin:14px 0 6px}
+.lead{font-size:1.12rem;color:#cfcbc3;max-width:34em}.sec{margin:32px 0}.rule{border:0;border-top:1px solid var(--line);margin:24px 0}
+.list>*{padding:12px 0;border-top:1px solid var(--line)}.list>*:last-child{border-bottom:1px solid var(--line)}
+.motto{font-family:var(--head);color:var(--accent);font-size:1.05rem}
+.code{font-family:var(--mono);font-size:2.6rem;letter-spacing:.18em;font-weight:700}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 20px;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:12px 14px;white-space:nowrap}
+.tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+.box{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}.box.ok{border-color:var(--ok)}.box.warn{border-color:var(--warn)}
+.tag{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tag.core{color:var(--accent)}
+.paper{border:1px solid #3a3f42;padding:16px;background:#17191a}.paper h3{border-bottom:2px solid var(--text);padding-bottom:6px}
+.event{border:1px dashed var(--warn);padding:14px;border-radius:6px}.twist{border:2px solid var(--accent);padding:16px;border-radius:6px}
+.ph{border:1px dashed #4a5156;border-radius:6px;padding:26px;text-align:center;color:var(--muted)}
+.assist{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:16px;margin:16px 0}.assist h3{color:var(--warn);margin-bottom:.3em}
+.status{font-family:var(--head);font-size:1.6rem}.status.bad{color:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}
+.vote{display:block;width:100%;text-align:left;margin:0 0 8px}.vote.on{border-color:var(--accent);background:#261813}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:#111;padding:10px 16px;border-radius:6px;font-size:.92rem;z-index:9;max-width:90%}
+img.pt{width:72px;height:90px;object-fit:cover;border-radius:4px;float:left;margin:0 12px 6px 0}img.pb{width:132px;height:165px;object-fit:cover;border-radius:4px;float:left;margin:0 14px 8px 0}img.cv{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;margin:0 0 16px}.list>*::after{content:'';display:block;clear:both}
+img.ev{max-width:100%;border-radius:4px;display:block}audio,video{width:100%;margin:8px 0}
+body{overflow-x:hidden}
+.top .r{display:flex;gap:14px;align-items:center}.top .r button{min-height:34px;padding:6px 10px;font-size:.85rem}
+.btn.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;font-size:1.15rem;font-family:var(--head);line-height:1.2}
+.hero{position:relative;width:100vw;margin:-24px 0 30px calc(50% - 50vw);min-height:min(80vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#0c0e0f}
+.hs{position:absolute;inset:0}.hs::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 28%,rgba(233,230,223,.05) 44%,transparent 60%)}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;animation:kb 16s ease-in-out infinite alternate}
+.hs img.on{opacity:1}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero::after,.sp::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 0%,rgba(18,20,21,.5) 42%,rgba(18,20,21,.3) 100%),radial-gradient(ellipse at 50% 38%,transparent 45%,rgba(0,0,0,.6) 100%)}
+.sp::after{background:linear-gradient(to top,rgba(10,11,12,.9),rgba(10,11,12,.55) 50%,rgba(10,11,12,.75)),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.7) 100%)}
+.grain::before{content:'';position:absolute;inset:0;z-index:2;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hero-in{position:relative;z-index:3;max-width:720px;width:100%;margin:0 auto;padding:0 18px 30px}
+.kick{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#b9b6ae;margin:0 0 14px}
+.hl{font-size:clamp(2.5rem,11vw,4.6rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 .35em}
+.rot{min-height:2.4em;font-family:var(--head);font-size:1.2rem;color:#d8d4cb;margin:0 0 20px;transition:opacity .6s}.rot.f{opacity:0}
+.cta{display:grid;gap:10px}.cta .btn:not(.primary){background:rgba(18,20,21,.7)}
+.sp{position:fixed;inset:0;z-index:50;background:#0a0b0c;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease,transform 1s ease;overflow:hidden}
+.sp.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.sp .hs{z-index:0}.sp-in{position:relative;z-index:3;text-align:center;padding:24px;max-width:560px;width:100%}
+.sp-kick{font-family:var(--mono);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#a9a69f;margin:0 0 20px;animation:rise 1.2s .3s both}
+.sp-title{font-family:var(--head);font-weight:700;font-size:clamp(2.8rem,15vw,6rem);letter-spacing:.01em;line-height:1.02;margin:0}
+.sp-title span{display:inline-block;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.5s + var(--i)*65ms)}
+.sp-title span.a{color:var(--accent)}
+.sp-rule{height:2px;width:0;background:var(--accent);margin:24px auto;animation:grow 1.3s 1.5s ease both}
+@keyframes grow{to{width:min(220px,55%)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sp .rot{animation:rise 1s 1.9s both}.sp-btn{margin-top:22px;max-width:320px;margin-left:auto;margin-right:auto;animation:rise 1s 2.4s both}
+.sp-note{animation:rise 1s 2.8s both;margin:14px 0 0}
+.seg{display:flex;gap:3px;height:10px}.seg i{display:block;background:var(--accent);border-radius:2px;opacity:.95}.seg i:nth-child(even){opacity:.55}
+.segl{display:flex;gap:3px;font-size:.72rem;color:var(--muted);margin-top:7px}.segl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#17191a;border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,12,.94),rgba(10,11,12,.05) 70%)}
+.tile div{position:absolute;left:11px;right:11px;bottom:9px;z-index:2}.tile b{font-family:var(--head);font-size:1rem;display:block;line-height:1.15}.tile small{color:#a9a69f;font-size:.74rem}
+.chat{border:1px solid var(--line);border-radius:6px;padding:10px;height:44vh;min-height:240px;overflow-y:auto;background:#0e1011;margin-bottom:10px}
+.chat p{margin:0 0 8px;font-size:.95rem;overflow-wrap:anywhere}.chat b{color:var(--text)}.chat .me b{color:var(--accent)}
+.banner{border:1px solid var(--line);border-left:4px solid var(--accent);padding:12px 14px;margin:0 0 16px;border-radius:6px}
+.tabs i{font-style:normal;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hs img:first-child{opacity:1}.sp-title span,.sp-kick,.sp .rot,.sp-btn,.sp-note{opacity:1}.sp-rule{width:160px}}
+@media (max-width:480px){h1{font-size:2rem}.code{font-size:2.1rem}}
+
+/* Schwarz, Dunkelrot, Gold */
+body{background:radial-gradient(ellipse at 50% -10%,#2a0d0e 0,#0b0707 55%) fixed,#0b0707}
+.brand{letter-spacing:.02em}.brand b{color:var(--gold)}
+.top{border-bottom:1px solid var(--gold-d);box-shadow:0 1px 0 #000}
+h1,h2{text-shadow:0 1px 0 #5a1013,0 2px 0 #3d0a0c,0 3px 0 #260607,0 7px 10px rgba(0,0,0,.65)}
+.motto,.sp-kick+.sp-title,.kick{color:var(--gold)}
+.sp-title span.a{color:var(--gold);text-shadow:0 1px 0 var(--gold-d),0 2px 0 #5a4416,0 3px 0 #3a2c0e,0 8px 12px rgba(0,0,0,.7)}
+.sp-title,.hl{text-shadow:0 1px 0 #5a1013,0 2px 0 #3d0a0c,0 3px 0 #260607,0 4px 0 #160304,0 10px 16px rgba(0,0,0,.75)}
+.sp-rule{background:linear-gradient(90deg,transparent,var(--gold),transparent);height:2px}
+button,.btn{background:linear-gradient(#241112,#150a0a);border:1px solid var(--gold-d);color:var(--text);border-radius:8px;box-shadow:inset 0 1px 0 rgba(240,213,138,.18),0 3px 0 #000,0 6px 10px rgba(0,0,0,.5);transition:transform .08s,box-shadow .08s}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:active,.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(240,213,138,.18),0 0 0 #000,0 2px 4px rgba(0,0,0,.5)}
+button.primary,.btn.primary{background:linear-gradient(#c02d31,#8a1a1e 55%,#6e1215);border:1px solid var(--gold);color:#fff3dc;text-shadow:0 1px 1px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,214,170,.35),inset 0 -2px 0 rgba(0,0,0,.25),0 4px 0 #3a080a,0 8px 14px rgba(0,0,0,.6)}
+button.primary:hover{background:linear-gradient(#cc343a,#951c21 55%,#74171a)}
+button.primary:active,.btn.primary:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,214,170,.35),0 0 0 #3a080a,0 3px 6px rgba(0,0,0,.6)}
+button.ghost{background:transparent;box-shadow:0 2px 0 #000}
+.cta .btn:not(.primary){background:rgba(11,7,7,.78)}
+input,select{background:#080404;border:1px solid var(--gold-d);box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs{border-bottom:1px solid var(--gold-d)}.tabs button{box-shadow:none;background:transparent;border-radius:0}.tabs button.on{color:var(--gold-l);border-bottom-color:var(--gold)}
+.list>*{border-top:1px solid var(--line)}
+.box,.box.ok,.box.warn{border:1px solid var(--gold-d);border-top:2px solid var(--gold);border-radius:8px;padding:12px 14px;background:linear-gradient(#1b0d0e,#120808);box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(240,213,138,.1)}
+.banner{border:1px solid var(--gold-d);border-top:2px solid var(--gold);border-radius:8px;background:linear-gradient(#1b0d0e,#120808);box-shadow:0 5px 12px rgba(0,0,0,.55)}
+.assist{border:1px solid var(--gold-d);border-top:2px solid var(--gold);background:linear-gradient(#1b0d0e,#120808);box-shadow:0 6px 14px rgba(0,0,0,.55)}.assist h3{color:var(--gold-l)}
+.paper{background:#130a0a;border:1px solid var(--gold-d);box-shadow:0 6px 0 #000,0 12px 18px rgba(0,0,0,.55);border-radius:4px}.paper h3{border-bottom:2px solid var(--gold)}
+.event{border:1px dashed var(--gold);background:#130a0a}.twist{border:2px solid var(--gold);background:linear-gradient(#2a0d10,#160809);box-shadow:0 6px 0 #000,0 12px 18px rgba(0,0,0,.6)}
+.tag.core{color:var(--gold)}.status.bad{color:#e04a4e}
+.bar{background:#1a0c0c;box-shadow:inset 0 1px 3px #000}.bar i{background:linear-gradient(var(--gold-l),var(--gold-d))}
+.seg i{background:linear-gradient(var(--gold-l),var(--gold-d));box-shadow:0 2px 0 #000}.seg i:nth-child(even){background:linear-gradient(#c02d31,#6e1215);opacity:1}
+.vote{box-shadow:0 3px 0 #000}.vote.on{border-color:var(--gold);background:linear-gradient(#3a0f12,#220a0c)}
+.tiles{perspective:900px}
+.tile{border:1px solid var(--gold-d);border-radius:8px;box-shadow:0 8px 0 #000,0 14px 20px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s;transform:rotateX(2deg)}
+.tile:hover{transform:rotateX(0) translateY(-4px);box-shadow:0 12px 0 #000,0 20px 26px rgba(0,0,0,.65);border-color:var(--gold)}
+.tile::after{background:linear-gradient(to top,rgba(14,4,5,.95),rgba(30,6,8,.12) 70%)}.tile small{color:var(--gold)}
+img.pt,img.pb,img.ev,img.cv{border:2px solid var(--gold-d);box-shadow:0 5px 0 #000,0 9px 14px rgba(0,0,0,.6)}
+.chat{background:#080404;border:1px solid var(--gold-d);box-shadow:inset 0 3px 8px rgba(0,0,0,.75)}.chat .me b{color:var(--gold)}
+.toast{background:linear-gradient(var(--gold-l),var(--gold));color:#190a0a;box-shadow:0 4px 0 #000}
+.foot{border-top:1px solid var(--gold-d)}
+.hero{background:#080404}.hero::after{background:linear-gradient(to top,var(--bg) 0%,rgba(30,6,8,.5) 42%,rgba(20,4,6,.35) 100%),radial-gradient(ellipse at 50% 38%,transparent 40%,rgba(0,0,0,.7) 100%)}
+.sp{background:#070303}.sp::after{background:linear-gradient(to top,rgba(10,3,4,.92),rgba(40,8,10,.5) 50%,rgba(10,3,4,.78)),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.75) 100%)}
+.rot{color:#e6d9c0}.code{color:var(--gold-l);text-shadow:0 2px 0 var(--gold-d),0 5px 8px rgba(0,0,0,.7)}
+
+/* Eingangsbild: Elemente entstehen langsam */
+.sp{background:radial-gradient(ellipse at 50% 35%,#1d0c0d 0,#0a0505 70%)}.sp::after{display:none}
+.stage{position:absolute;inset:0;max-width:560px;margin:0 auto;pointer-events:none;overflow:hidden}.stage .cu,.stage .bl,.stage .ft>*{mix-blend-mode:screen}
+.stage>*,.stage .ft>*,.stage .bl>*{position:absolute;opacity:0}
+.stage img{display:block;height:auto}
+.cu{left:0;top:0;width:34%;animation:emerge 3.4s .4s ease-out forwards,sway 9s 3.8s ease-in-out infinite alternate;transform-origin:0 0}
+.bl{right:0;top:0;width:42%;aspect-ratio:404/470;opacity:0;animation:blin .8s 1.3s forwards,drip 5.5s 1.3s cubic-bezier(.4,.1,.3,1) forwards}
+.bl img{opacity:1!important}.bl .b1{left:0;top:0;width:100%}.bl .b2{left:66.8%;top:59.6%;width:33.2%}
+.stage>.ft{left:0;right:0;bottom:0;aspect-ratio:1024/466;opacity:1;mix-blend-mode:normal}
+.ft .f1{left:11.7%;bottom:0;width:74.2%;animation:emerge 2.6s 3.8s ease-out forwards}
+.ft .f2{left:54.7%;top:8.6%;width:41%;animation:emerge 2.4s 5.2s ease-out forwards}
+.ft .f3{left:76.2%;top:0;width:19.5%;animation:emerge 2.4s 6.4s ease-out forwards}
+@keyframes emerge{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+@keyframes blin{to{opacity:1}}@keyframes drip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sway{from{transform:scale(1) skewX(0)}to{transform:scale(1.015) skewX(-.6deg)}}
+.sp-title span{animation-duration:1.5s;animation-delay:calc(1s + var(--i)*130ms)}
+.sp-kick{animation:rise 1.8s .6s both}.sp-rule{animation:grow 2.2s 2.6s ease both}.sp .rot{animation:rise 1.6s 3.2s both}.sp-btn{animation:rise 1.6s 4.2s both}.sp-note{animation:rise 1.4s 4.8s both}
+@media (prefers-reduced-motion:reduce){.stage>*,.stage .ft>*{opacity:1!important;clip-path:none!important}.bl{opacity:1!important}}
+.brand{white-space:nowrap}.top .r{gap:8px}.top .r a.small{font-size:.8rem;white-space:nowrap}
+.sp.play .sp-in{opacity:0;pointer-events:none;transition:opacity .9s}.cine{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.cine-skip{position:absolute;z-index:4;bottom:22px;left:50%;transform:translateX(-50%)}.sp.play{overflow:hidden}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SB='https://zovkeyyvtaevtkmymiqt.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpvdmtleXl2dGFldnRrbXltaXF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5NzkyNTAsImV4cCI6MjEwNzU1NTI1MH0.zpeHURJp6Os8HVWq5VcEy5YtHufA4el_wJtIjyURUQs';
+const GM={
+vorhang:{n:'Hauptkommissarin Ruth Adler',j:'Kripo Berlin',o:'Guten Abend zusammen. Mein Name ist Adler, ich leite die Ermittlung. Im Theater ist ein Mann gestorben, die Türen sind zu, der Täter ist noch im Haus. Sie haben eine Stunde. Sagen Sie mir, wer wo war.',v:'Die Stunde ist um. Wer war es? Stimmen Sie jetzt ab.'},
+hochzeit:{n:'Standesbeamtin Ilse Vogel',j:'Standesamt Brandenburg',o:'Verehrte Gäste, ich habe heute vier Uhr ein Paar getraut, nun muss ich einen Todesfall klären. Konrad Lindner ist tot, der Kühlraum war verschlossen. Wer Einwände hat, spricht jetzt.',v:'Ich bitte um Ihr Urteil: Wer hat Konrad Lindner auf dem Gewissen? Stimmen Sie jetzt ab.'},
+yacht:{n:'Inspector Joaquín Serrano',j:'Guardia Civil, Seeeinsatz',o:'Buenas noches. Ich bin an Bord gekommen, weil die Sirena einen Toten gemeldet hat. Henrik Falk ist ertrunken, der Rettungsring fehlt. Niemand verlässt das Schiff, bevor ich es sage.',v:'Das Boot hat keinen Hafen mehr. Wer war es? Stimmen Sie jetzt ab.'},
+dorffest:{n:'Kommissarin Monika Berghammer',j:'Kripo Landkreis',o:'Servus beinand. Ich komme aus der Kreisstadt, hier kennt jeder jeden. Der Alois ist tot, hinterm Bierwagen. Und ich will wissen, wer es war, ohne dass mir jemand ein Bier aufdrängt.',v:'Jetzt reicht es mit dem Ratschen. Wer war es? Stimmen Sie ab.'},
+skihuette:{n:'Einsatzleiter Thomas Egger',j:'Bergwacht Hochjoch',o:'Ich war als Erster an der Hütte, bevor der Weg zuging. Dieter Raabe ist tot. Bis morgen früh sind wir allein. Wir klären das hier, bevor der Schnee schmilzt.',v:'Der Schnee hält nicht ewig. Wer war es? Stimmen Sie jetzt ab.'},
+startup:{n:'Kommissar Jan Hartwig',j:'LKA Berlin, Wirtschaft und Tod',o:'Guten Abend. Ich bin eigentlich wegen eines anderen Falls hier, aber Julian Kessler ist tot, und alle haben etwas zu gewinnen. Der Fahrstuhl steht, das Treppenhaus ist zu. Wir fangen oben an.',v:'Der Pitch ist vorbei. Wer war es? Stimmen Sie jetzt ab.'},
+dinner:{n:'Chefermittler Dr. Lukas Reinhardt',j:'Kripo, Wirtschaftsdezernat',o:'Meine Damen und Herren, das Menü ist unterbrochen. Dr. Hallmann liegt im Keller, die Tür ist abgeschlossen. Ich habe kein Dessert bestellt, aber ich nehme Ihre Aussagen.',v:'Zeit für die Rechnung. Wer war es? Stimmen Sie jetzt ab.'},
+klassentreffen:{n:'Kommissarin Sabine Thiel',j:'Kripo, Jugendschutz a. D.',o:'Setzen Sie sich bitte auf Ihre alten Plätze. Dennis Kramer ist tot, und ich frage jetzt jeden, wo er war. Wer lügt, bekommt eine Fünf.',v:'Abgabe der Arbeit. Wer war es? Stimmen Sie jetzt ab.'}
+};
+const ROUNDS=['Tatnacht','Alibis','Beobachtungen','Beweise und Plot-Twist'];
+const GUIDE=[
+ ['Tatnacht','Alle lesen ihre Karte still, dann liest der Spielleiter den Fall und die Beweisakte laut vor. Regel: Unschuldige dürfen Geheimnisse verschweigen, aber keine Fakten erfinden. Nur der Mörder darf lügen.','5 bis 10 Minuten'],
+ ['Alibis','Reihum stellt sich jeder vor: Name, Verhältnis zum Opfer, Alibi. Danach darf jeder jeden befragen. Das Ereignis dieser Runde unbedingt mitspielen.','10 Minuten'],
+ ['Beobachtungen','Alle lesen ihre Beobachtungen. Wer will, teilt sie, wer will, wartet. Freie Befragung, Widersprüche notieren.','15 Minuten'],
+ ['Beweise und Plot-Twist','Jeder legt sein Motiv offen. Die letzten Beweise kommen auf den Tisch. Dann den Plot-Twist vorlesen lassen.','15 Minuten']];
+let LANG=(()=>{try{const s=localStorage.getItem('ali-lang');if(s==='de'||s==='en')return s;}catch(e){}return 'de';})();
+document.documentElement.lang=LANG;
+function setLang(l){try{localStorage.setItem('ali-lang',l);}catch(e){}location.reload();}
+if(LANG==='en'){
+ Object.assign(GM,{
+ vorhang:{n:'Chief Inspector Ruth Adler',j:'Berlin CID',o:'Good evening everyone. My name is Adler and I am leading the investigation. A man has died in the theater, the doors are locked and the killer is still in the building. You have one hour. Tell me who was where.',v:'The hour is up. Who did it? Vote now.'},
+ hochzeit:{n:'Registrar Ilse Vogel',j:'Registry Office Brandenburg',o:'Dear guests, I married a couple at four o\'clock today and now I must clear up a death. Konrad Lindner is dead and the cold room was locked. If anyone has objections, speak now.',v:'I ask for your verdict: who killed Konrad Lindner? Vote now.'},
+ yacht:{n:'Inspector Joaquín Serrano',j:'Guardia Civil, maritime unit',o:'Buenas noches. I came aboard because the Sirena reported a death. Henrik Falk has drowned and the life ring is missing. Nobody leaves this ship until I say so.',v:'The boat has no harbor left. Who did it? Vote now.'},
+ dorffest:{n:'Inspector Monika Berghammer',j:'District CID',o:'Servus everyone. I come from the district town, and here everybody knows everybody. Alois is dead, behind the beer wagon. And I want to know who did it, without anyone pushing a beer on me.',v:'That is enough gossiping. Who did it? Vote now.'},
+ skihuette:{n:'Team Leader Thomas Egger',j:'Mountain Rescue Hochjoch',o:'I was the first one at the hut, before the path closed. Dieter Raabe is dead. Until tomorrow morning we are on our own. We settle this here before the snow melts.',v:'The snow will not last forever. Who did it? Vote now.'},
+ startup:{n:'Detective Jan Hartwig',j:'State Criminal Police Berlin, Economy and Death',o:'Good evening. I am actually here for another case, but Julian Kessler is dead and everybody has something to gain. The elevator is stopped and the stairwell is locked. We start at the top.',v:'The pitch is over. Who did it? Vote now.'},
+ dinner:{n:'Chief Investigator Dr. Lukas Reinhardt',j:'CID, Economic Crimes Unit',o:'Ladies and gentlemen, the menu is interrupted. Dr. Hallmann is lying in the cellar and the door is locked. I did not order dessert, but I will take your statements.',v:'Time for the bill. Who did it? Vote now.'},
+ klassentreffen:{n:'Inspector Sabine Thiel',j:'CID, Youth Protection (retired)',o:'Please sit down in your old seats. Dennis Kramer is dead, and I will now ask everyone where they were. Whoever lies gets an F.',v:'Hand in your work. Who did it? Vote now.'}});
+ ROUNDS.splice(0,4,'Night of the crime','Alibis','Observations','Evidence and plot twist');
+ GUIDE.splice(0,4,
+ ['Night of the crime','Everyone reads their card in silence, then the host reads the case and the evidence file aloud. Rule: the innocent may keep secrets but must not invent facts. Only the murderer may lie.','5 to 10 minutes'],
+ ['Alibis','Everyone introduces themselves in turn: name, relationship to the victim, alibi. Then everyone may question everyone. Be sure to play the event of this round.','10 minutes'],
+ ['Observations','Everyone reads their observations. Share them if you like, or wait. Free questioning, note down contradictions.','15 minutes'],
+ ['Evidence and plot twist','Everyone reveals their motive. The last pieces of evidence go on the table. Then have the plot twist read aloud.','15 minutes']);
+}
+let TOKEN; try{TOKEN=localStorage.getItem('alibi-device'); if(!TOKEN){TOKEN=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now())+'-'+Math.random().toString(36).slice(2); localStorage.setItem('alibi-device',TOKEN);}}catch(e){TOKEN='tmp-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);}
+const $app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(name,args){
+  try{const r=await fetch(SB+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+    if(!r.ok) return {error:'Server nicht erreichbar ('+r.status+')'}; return await r.json();}
+  catch(e){return {error:'Keine Verbindung. Bitte Internet prüfen.'};}
+}
+const im=(c,k,cl)=>`<img class="${cl}" alt="" loading="lazy" src="img/${esc(c)}-${esc(k)}.jpg" onerror="this.remove()">`;
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400);}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopiert');}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Kopiert');}catch(_){toast('Kopieren nicht möglich');}a.remove();}}
+const base=()=>location.href.split('#')[0];
+const NAME='One of You';
+const brandHTML=()=>esc(NAME.slice(0,-2))+'<b>'+esc(NAME.slice(-2))+'</b>';
+let SKEW=0, TIMERS=[], CHAT={code:'',msgs:[],last:0,seen:0,busy:false};
+const lastName=()=>{try{return localStorage.getItem('ali-name')||'';}catch(e){return '';}};
+const saveName=n=>{try{localStorage.setItem('ali-name',n);}catch(e){}};
+const clearTimers=()=>{TIMERS.forEach(clearInterval);TIMERS=[];};
+const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function tickClock(){const now=Date.now()/1000+SKEW;document.querySelectorAll('[data-end]').forEach(e=>{const r=(+e.dataset.end)-now;e.textContent=r<=0?'gleich':fmt(r);});}
+setInterval(tickClock,1000);
+
+/* ===== Musik: wird im Browser erzeugt, keine Datei, keine Rechte Dritter ===== */
+const Music=(()=>{
+  let ctx=null,master=null,bus=null,on=false,tmr=[],lvl=1,duckN=0,ci=0;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  const CH=[[50,53,57],[46,50,53],[43,46,50],[45,49,52]];
+  const SC=[62,64,65,67,69,70,73,74,76,77,81];
+  function impulse(c,sec,dec){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,dec);}return b;}
+  function noiseBuf(c,sec){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b;}
+  function env(g,t,a,peak,r){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+r);}
+  function pan(c){if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.random()*1.4-.7;return p;}return c.createGain();}
+  function build(){
+    ctx=new AC();master=ctx.createGain();master.gain.value=0.0001;
+    const comp=ctx.createDynamicsCompressor();
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;
+    const conv=ctx.createConvolver();conv.buffer=impulse(ctx,3.8,2.2);
+    const wet=ctx.createGain();wet.gain.value=.55;const dry=ctx.createGain();dry.gain.value=.85;
+    bus=ctx.createGain();bus.connect(dry);bus.connect(conv);conv.connect(wet);dry.connect(lp);wet.connect(lp);lp.connect(comp);comp.connect(master);master.connect(ctx.destination);
+    const df=ctx.createBiquadFilter();df.type='lowpass';df.frequency.value=230;df.Q.value=2;
+    const dg=ctx.createGain();dg.gain.value=.13;df.connect(dg);dg.connect(master);
+    [[38,'sine',0,1],[38,'sawtooth',-7,.45],[38,'sawtooth',6,.45],[45,'triangle',0,.35]].forEach(a=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=a[1];o.frequency.value=hz(a[0]);o.detune.value=a[2];g.gain.value=a[3];o.connect(g);g.connect(df);o.start();});
+    const lf=ctx.createOscillator(),lg=ctx.createGain();lf.frequency.value=.07;lg.gain.value=90;lf.connect(lg);lg.connect(df.frequency);lf.start();
+    const ns=ctx.createBufferSource();ns.buffer=noiseBuf(ctx,3);ns.loop=true;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=4200;bp.Q.value=.4;const ng=ctx.createGain();ng.gain.value=.011;ns.connect(bp);bp.connect(ng);ng.connect(master);ns.start();
+  }
+  function pad(notes,t,len){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=800;f.connect(bus);notes.forEach((m,k)=>{[-5,5].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=hz(m);o.detune.value=d;o.connect(g);g.connect(f);env(g,t,3.2,.03,len);o.start(t);o.stop(t+len+3.5);});});}
+  function pluck(m,t){const g=ctx.createGain(),p=pan(ctx);[[1,1],[2,.22]].forEach(a=>{const o=ctx.createOscillator(),h=ctx.createGain();o.type='sine';o.frequency.value=hz(m)*a[0];h.gain.value=a[1];o.connect(h);h.connect(g);o.start(t);o.stop(t+3.2);});env(g,t,.01,.1,2.8);g.connect(p);p.connect(bus);}
+  function thump(t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(78,t);o.frequency.exponentialRampToValueAtTime(40,t+.2);env(g,t,.012,.4,.32);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.6);}
+  function chords(){if(!on)return;pad(CH[ci++%CH.length],ctx.currentTime+.05,9.4);tmr.push(setTimeout(chords,9000));}
+  function notes(){if(!on)return;const t=ctx.currentTime+.05;pluck(SC[Math.floor(Math.random()*SC.length)],t);if(Math.random()<.3)pluck(SC[Math.floor(Math.random()*7)],t+.4+Math.random()*.3);tmr.push(setTimeout(notes,1700+Math.random()*3600));}
+  function beat(){if(!on)return;const t=ctx.currentTime+.05;thump(t);thump(t+.34);tmr.push(setTimeout(beat,9000+Math.random()*6000));}
+  function apply(sec){if(!ctx)return;const v=on?.5*lvl*(duckN>0?.12:1):0.0001;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(Math.max(v,0.0001),ctx.currentTime,sec/3);}
+  const api={ok:!!AC,isOn:()=>on,
+    start(){if(!AC)return;if(!ctx)build();ctx.resume();on=true;apply(4);tmr.forEach(clearTimeout);tmr=[];chords();notes();tmr.push(setTimeout(beat,7000));api.label();},
+    stop(){on=false;apply(.5);tmr.forEach(clearTimeout);tmr=[];setTimeout(()=>{if(!on&&ctx)ctx.suspend();},1200);api.label();},
+    swell(){if(!ctx||!on)return;const t=ctx.currentTime,s=ctx.createBufferSource();s.buffer=noiseBuf(ctx,2);const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(180,t);f.frequency.exponentialRampToValueAtTime(1600,t+1.6);const g=ctx.createGain();env(g,t,1.4,.07,.9);s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+2.4);},
+    toggle(){try{localStorage.setItem('ali-music',on?'0':'1');}catch(e){}on?api.stop():api.start();},
+    wanted(){try{return localStorage.getItem('ali-music')!=='0';}catch(e){return true;}},
+    level(l){lvl=l;apply(1.5);},
+    duck(d){duckN=Math.max(0,duckN+(d?1:-1));apply(.4);},
+    label(){document.querySelectorAll('#snd').forEach(b=>b.textContent=on?'Ton: an':'Ton: aus');}};
+  document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume();});
+  document.addEventListener('play',e=>{if(e.target&&/^(AUDIO|VIDEO)$/.test(e.target.tagName)){e.target.__d=1;api.duck(true);}},true);
+  const un=e=>{if(e.target&&e.target.__d){e.target.__d=0;api.duck(false);}};
+  document.addEventListener('pause',un,true);document.addEventListener('ended',un,true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#snd'))api.toggle();if(e.target.closest&&e.target.closest('#lang'))setLang(LANG==='en'?'de':'en');});
+  return api;
+})();
+
+/* ===== Start-Inszenierung ===== */
+const CASE_IDS=['vorhang','yacht','dorffest','hochzeit','skihuette','startup','dinner','klassentreffen'];
+const LINES=LANG==='en'?['One of you did it.','Everyone lies. Only one has to.','Your alibi holds. Hopefully.','Up to 20 suspects. One evening.']:['Einer von euch war es.','Alle lügen. Nur einer muss.','Dein Alibi hält. Hoffentlich.','Bis zu 20 Verdächtige. Ein Abend.'];
+let COVERS=null;
+function loadCovers(){if(!COVERS)COVERS=Promise.all(CASE_IDS.map(id=>new Promise(r=>{const i=new Image();i.onload=()=>r('img/'+id+'-cover.jpg');i.onerror=()=>r(null);i.src='img/'+id+'-cover.jpg';}))).then(a=>a.filter(Boolean));return COVERS;}
+function slides(el,urls){
+  if(!el||!urls.length)return;el.innerHTML=urls.map(u=>'<img alt="" src="'+u+'">').join('');
+  const im=[...el.children];let k=0;im[0].classList.add('on');if(im.length<2)return;
+  TIMERS.push(setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on');},6500));
+}
+function rotator(el){if(!el)return;let k=1;el.textContent=LINES[1];TIMERS.push(setInterval(()=>{el.classList.add('f');setTimeout(()=>{k=k+1>=LINES.length?1:k+1;el.textContent=LINES[k];el.classList.remove('f');},600);},3800));}
+function seen(){try{return sessionStorage.getItem('ali-in')==='1';}catch(e){return false;}}
+/* ===== Kino-Intro: Weinglas, Läufer, Kamerafahrt ===== */
+const Cine=(()=>{
+  let ac=null,out=null,nb=null;
+  const sound=()=>{try{return Music.wanted();}catch(e){return false;}};
+  function init(){ac=null;if(!sound())return;try{const A=window.AudioContext||window.webkitAudioContext;ac=new A();if(ac.resume)ac.resume();out=ac.createGain();out.gain.value=.9;const k=ac.createDynamicsCompressor();out.connect(k);k.connect(ac.destination);const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;nb=b;}catch(e){ac=null;}}
+  function noise(dur,type,f,q,g,when){if(!ac)return;const t=ac.currentTime+(when||0),s=ac.createBufferSource();s.buffer=nb;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;const v=ac.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(fl);fl.connect(v);v.connect(out);s.start(t,Math.random()*.5,dur+.05);}
+  function ping(f,dur,g,when){if(!ac)return;const t=ac.currentTime+(when||0),o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(v);v.connect(out);o.start(t);o.stop(t+dur+.05);}
+  const sfx={
+    tink(){ping(3300+Math.random()*700,.4,.1);ping(5200,.22,.05,.02);},
+    shatter(){noise(1,'highpass',2400,.7,.65);noise(.4,'bandpass',6200,2,.45);noise(.2,'lowpass',520,1,.5);for(let i=0;i<16;i++)ping(2000+Math.random()*6200,.25+Math.random()*.5,.04+Math.random()*.06,Math.random()*.8);},
+    step(v){noise(.13,'lowpass',300+Math.random()*90,1,.32*(v||1));},
+    crunch(){noise(.18,'bandpass',3600,1.4,.28);}
+  };
+  const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+  function figure(c,x,y,h,ph,col,rim){
+    const L=.5*h,T=.30*h,hr=.052*h,bob=Math.abs(Math.sin(ph))*h*.012,hipY=y-L+bob,shY=hipY-T;
+    const a1=Math.sin(ph)*.6,a2=-a1;
+    c.lineCap='round';c.lineJoin='round';
+    const limb=(x0,y0,a,b,len1,len2,w)=>{const kx=x0+Math.sin(a)*len1,ky=y0+Math.cos(a)*len1,fx=kx+Math.sin(b)*len2,fy=ky+Math.cos(b)*len2;
+      c.beginPath();c.moveTo(x0,y0);c.lineTo(kx,ky);c.lineTo(fx,fy);
+      if(rim){c.strokeStyle=rim;c.lineWidth=w+2.2;c.stroke();}
+      c.strokeStyle=col;c.lineWidth=w;c.stroke();return [fx,fy];};
+    const arm=(a)=>limb(x,shY+.025*h,a*.6,a*.6-.2,.15*h,.15*h,.04*h);
+    const leg=(a,k)=>limb(x,hipY,a,a-k,.5*L,.5*L,.058*h);
+    arm(a2);
+    const f2=leg(a2,Math.max(0,-Math.cos(ph))*.55);
+    c.beginPath();c.moveTo(x-.085*h,shY);c.quadraticCurveTo(x,shY-.02*h,x+.085*h,shY);c.lineTo(x+.12*h,hipY+.2*h);c.lineTo(x-.12*h,hipY+.2*h);c.closePath();
+    c.fillStyle=col;c.fill();if(rim){c.strokeStyle=rim;c.lineWidth=1.4;c.stroke();}
+    const f1=leg(a1,Math.max(0,Math.cos(ph))*.55);
+    arm(a1);
+    c.beginPath();c.arc(x,shY-hr*1.15,hr,0,7);c.fillStyle=col;c.fill();if(rim){c.stroke();}
+    c.beginPath();c.ellipse(x,shY-hr*1.9,.115*h,.02*h,0,0,7);c.fill();if(rim)c.stroke();
+    c.fillRect(x-.07*h,shY-hr*3.3,.14*h,hr*1.45);
+    return [f1,f2];
+  }
+  function glass(c,x,y,h,rot,tilt,wine){
+    c.save();c.translate(x,y);c.rotate(rot);
+    c.lineWidth=1.5;c.strokeStyle='rgba(255,255,255,.7)';c.fillStyle='rgba(225,235,255,.10)';
+    c.beginPath();c.ellipse(0,0,.13*h,.022*h,0,0,7);c.fill();c.stroke();
+    c.beginPath();c.moveTo(-.012*h,-.02*h);c.lineTo(-.012*h,-.5*h);c.moveTo(.012*h,-.02*h);c.lineTo(.012*h,-.5*h);c.stroke();
+    const bowl=()=>{c.beginPath();c.moveTo(-.17*h,-.98*h);c.bezierCurveTo(-.21*h,-.7*h,-.12*h,-.5*h,0,-.5*h);c.bezierCurveTo(.12*h,-.5*h,.21*h,-.7*h,.17*h,-.98*h);c.closePath();};
+    bowl();c.fill();
+    if(wine>0){c.save();bowl();c.clip();c.fillStyle='rgba(110,8,18,.88)';c.fillRect(-.3*h,-.5*h-(.2*h*wine)*2.2+.0,.6*h,.5*h);c.restore();}
+    bowl();c.stroke();
+    c.beginPath();c.ellipse(0,-.98*h,.17*h,.035*h*tilt,0,0,7);c.stroke();
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;c.beginPath();c.moveTo(-.12*h,-.88*h);c.quadraticCurveTo(-.15*h,-.68*h,-.08*h,-.58*h);c.stroke();
+    c.restore();
+  }
+  function play(host,done){
+    init();
+    const cv=document.createElement('canvas');cv.className='cine';host.appendChild(cv);
+    const stg=host.querySelector('.stage');
+    const skip=document.createElement('button');skip.className='ghost small cine-skip';skip.textContent='Überspringen';host.appendChild(skip);
+    const ctx=cv.getContext('2d'),st=document.createElement('canvas'),sc=st.getContext('2d');
+    let W,H,dpr,yF,tX,tW,tY,gX,hg;
+    const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;st.width=W*dpr;st.height=H*dpr;sc.setTransform(dpr,0,0,dpr,0,0);yF=H*.8;tX=W*.2;tW=W*.4;tY=H*.52;gX=tX+tW-W*.05;hg=Math.min(H*.085,W*.2);};fit();
+    let t0=performance.now(),raf=0,fin=false,shake=0,impact=-1,gl={x:0,y:0,vx:0,vy:0,rot:0,vr:0,on:true,fall:false,s:1};
+    const shards=[],drops=[],S={px:0,py:0,bloody:0,lastStep:-1,tink:false};
+    const finish=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);if(stg)stg.style.transform='';done();setTimeout(()=>{cv.remove();skip.remove();},1200);};
+    skip.onclick=finish;
+    const hgt=()=>H*.28,rimC='rgba(212,175,90,.42)';
+    function stain(x,y,rx,ry,a){sc.fillStyle='rgba(120,10,16,'+a+')';sc.beginPath();sc.ellipse(x,y,rx,ry,0,0,7);sc.fill();}
+    function frame(now){
+      if(fin)return;const t=(now-t0)/1000,dt=Math.min(.04,1/60);
+      // Kamera
+      const cam=ease((t-5)/3.2),sca=1+.6*cam,fx=W*.55,fy=H*.52;
+      shake*=.9;const shx=(Math.random()-.5)*shake*14,shy=(Math.random()-.5)*shake*14;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      ctx.setTransform(dpr*sca,0,0,dpr*sca,dpr*(fx-sca*fx+shx),dpr*(fy-sca*fy+shy));
+      if(stg)stg.style.transform='translate('+(fx-sca*fx+shx)+'px,'+(fy-sca*fy+shy)+'px) scale('+sca+')';
+      // Scheinwerfer
+      const fl=.9+.1*Math.sin(t*23)*Math.sin(t*7.3),sx=W*.5;
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      let g=ctx.createLinearGradient(sx,0,sx,yF);g.addColorStop(0,'rgba(255,214,150,'+.16*fl+')');g.addColorStop(1,'rgba(255,200,130,'+.05*fl+')');
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(sx-W*.03,0);ctx.lineTo(sx+W*.03,0);ctx.lineTo(sx+W*.5,yF+H*.08);ctx.lineTo(sx-W*.5,yF+H*.08);ctx.closePath();ctx.fill();
+      g=ctx.createRadialGradient(sx,yF+H*.03,0,sx,yF+H*.03,W*.55);g.addColorStop(0,'rgba(255,205,140,'+.22*fl+')');g.addColorStop(1,'rgba(255,205,140,0)');
+      ctx.fillStyle=g;ctx.save();ctx.translate(sx,yF+H*.03);ctx.scale(1,.28);ctx.translate(-sx,-(yF+H*.03));ctx.fillRect(0,yF-H*.5,W,H);ctx.restore();ctx.restore();
+      // Tisch
+      ctx.fillStyle='#1c0f0f';ctx.beginPath();ctx.moveTo(tX+W*.03,tY-H*.02);ctx.lineTo(tX+tW-W*.03,tY-H*.02);ctx.lineTo(tX+tW,tY);ctx.lineTo(tX,tY);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#120909';ctx.fillRect(tX,tY,tW,H*.014);ctx.fillStyle='rgba(212,175,90,.6)';ctx.fillRect(tX,tY,tW,1.5);
+      ctx.fillStyle='#0f0707';ctx.beginPath();ctx.moveTo(tX+tW*.46,tY+H*.014);ctx.lineTo(tX+tW*.54,tY+H*.014);ctx.lineTo(tX+tW*.58,yF);ctx.lineTo(tX+tW*.42,yF);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.ellipse(tX+tW*.5,yF,tW*.2,H*.012,0,0,7);ctx.fill();
+      // Boden-Flecken
+      ctx.drawImage(st,0,0,W,H);
+      // Glas
+      if(gl.on){
+        if(!gl.fall){
+          const w=ease((t-.8)/.8);gl.x=gX;gl.y=tY;gl.rot=Math.sin(t*16)*.06*w+(t>1.35?(t-1.35)*.5:0);
+          if(t>1.35&&!S.tink){S.tink=true;sfx.tink();}
+          if(t>1.6){gl.fall=true;gl.vx=W*.12;gl.vy=0;gl.vr=4.2;}
+        }else{
+          gl.vy+=H*1.7*dt;gl.x+=gl.vx*dt;gl.y+=gl.vy*dt;gl.rot+=gl.vr*dt;gl.s=Math.min(1.22,gl.s+dt*.38);
+          if(gl.y>=yF+H*.012){gl.on=false;impact=t;shake=1;sfx.shatter();S.px=gl.x;S.py=yF+H*.018;
+            for(let i=0;i<80;i++){const a=Math.random()*6.28,sp=(.15+Math.random()*.6)*W;shards.push({x:gl.x,y:S.py-6,vx:Math.cos(a)*sp,vy:-Math.random()*H*.95-H*.1,z:(Math.random()-.4)*H*.05,r:Math.random()*6,vr:(Math.random()-.5)*14,sp:Math.random()*6,vs:3+Math.random()*10,sz:(3+Math.random()*10)*(W<500?.8:1),b:0,rest:false,p:[Math.random()*.6,Math.random()*.6,Math.random()*.6]});}
+            for(let i=0;i<46;i++){const a=Math.random()*6.28,sp=(.05+Math.random()*.4)*W;drops.push({x:gl.x,y:S.py-8,vx:Math.cos(a)*sp,vy:-Math.random()*H*.7,r:1.2+Math.random()*3,z:(Math.random()-.4)*H*.04});}}
+        }
+        if(gl.on)glass(ctx,gl.x,gl.y,hg*gl.s,gl.rot,Math.abs(Math.cos(gl.rot)),gl.fall?.7:.7);
+      }
+      // Weinlache
+      if(impact>=0){const k=ease((t-impact)/3.2),r=W*.075*k;if(r>1){ctx.fillStyle='rgba(95,6,14,.92)';ctx.beginPath();ctx.ellipse(S.px,S.py,r,r*.26,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,120,120,.16)';ctx.beginPath();ctx.ellipse(S.px-r*.2,S.py-r*.05,r*.4,r*.07,0,0,7);ctx.fill();}}
+      // Tropfen
+      for(const d of drops){if(d.done)continue;d.vy+=H*2.6*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>=yF+H*.012+d.z){d.done=true;stain(d.x,d.y,d.r*1.6,d.r*.5,.8);}else{ctx.fillStyle='rgba(150,12,22,.95)';ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill();}}
+      // Scherben
+      for(const s of shards){
+        if(!s.rest){s.vy+=H*3*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.vr*dt;s.sp+=s.vs*dt;
+          const fy=yF+H*.012+s.z;if(s.y>=fy){s.y=fy;s.b++;s.vy*=-.32;s.vx*=.6;s.vr*=.5;s.vs*=.4;if(s.b>3||Math.abs(s.vy)<H*.06){s.rest=true;s.vy=0;s.vx=0;}}}
+        const sy=s.rest?.35:Math.cos(s.sp);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.r);ctx.scale(1,Math.max(.25,Math.abs(sy)));
+        ctx.beginPath();ctx.moveTo(-s.sz*.5,s.sz*(s.p[0]-.2));ctx.lineTo(s.sz*.6,s.sz*(s.p[1]-.4));ctx.lineTo(s.sz*(s.p[2]-.2),s.sz*.6);ctx.closePath();
+        ctx.fillStyle='rgba(225,238,255,.5)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=.9;ctx.stroke();ctx.restore();}
+      // Läufer
+      const T0=3.4,spd=W*.27,fh=hgt();
+      if(t>T0&&t<T0+W*1.4/spd+.5){
+        const px=-W*.15+(t-T0)*spd,fy=yF+H*.075,stride=fh*.44,ph=px/stride*Math.PI;
+        ctx.save();ctx.translate(px+fh*.1,fy);ctx.transform(1,0,-.85,-.2,0,0);figure(ctx,0,0,fh,ph,'rgba(0,0,0,.5)',null);ctx.restore();
+        const feet=figure(ctx,px,fy,fh,ph,'#060303',rimC);
+        const stepN=Math.floor(ph/Math.PI);
+        if(stepN!==S.lastStep){S.lastStep=stepN;const near=impact>=0&&Math.abs(px-S.px)<W*.12;sfx.step(.7);if(near&&Math.random()<.9)sfx.crunch();
+          if(impact>=0&&Math.abs(px-S.px)<W*.09)S.bloody=1;
+          if(S.bloody>0){const ft=(stepN%2?feet[0]:feet[1]);sc.save();sc.translate(ft[0],fy+3);sc.rotate(-.15);sc.fillStyle='rgba(125,12,18,'+(.8*S.bloody)+')';sc.beginPath();sc.ellipse(0,0,fh*.045,fh*.014,0,0,7);sc.fill();sc.restore();S.bloody-=.13;}}
+      }
+      // Vignette und Ausblenden
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const vg=ctx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.25,W/2,H*.5,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.65)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+      const fo=ease((t-7.4)/1.1);if(fo>0){ctx.fillStyle='rgba(8,3,3,'+fo+')';ctx.fillRect(0,0,W,H);}
+      if(t>8.6){finish();return;}
+      raf=requestAnimationFrame(frame);
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  return {play};
+})();
+
+function showSplash(){
+  if(document.getElementById('splash'))return;
+  const d=document.createElement('div');d.className='sp grain';d.id='splash';d.setAttribute('role','dialog');d.setAttribute('aria-label','Willkommen');
+  const letters=[...NAME].map((c,i)=>'<span class="'+(i>=NAME.length-2?'a':'')+'" style="--i:'+i+'">'+(c===' '?'&nbsp;':esc(c))+'</span>').join('');
+  d.innerHTML='<div class="stage" aria-hidden="true"><img class="cu" alt="" src="img/intro-curtain.webp"><div class="bl"><img class="b1" alt="" src="img/intro-blood.webp"><img class="b2" alt="" src="img/intro-blood2.webp"></div><div class="ft"><img class="f1" alt="" src="img/intro-foot1.webp"><img class="f2" alt="" src="img/intro-foot2.webp"><img class="f3" alt="" src="img/intro-foot3.webp"></div></div><div class="sp-in"><p class="sp-kick">Murder Mystery für 5 bis 20 Spieler</p><h1 class="sp-title" aria-label="'+esc(NAME)+'">'+letters+'</h1><div class="sp-rule"></div><p class="rot" id="sprot"></p><button class="primary big sp-btn" id="enter">Eintreten</button><p class="small muted sp-note">Mit Ton. Oben rechts lässt er sich abstellen.</p><div class="row sp-note" style="justify-content:center;margin-top:10px"><button class="ghost small'+(LANG==='de'?' primary':'')+'" data-l="de" style="flex:0 0 auto">Deutsch</button><button class="ghost small'+(LANG==='en'?' primary':'')+'" data-l="en" style="flex:0 0 auto">English</button></div></div>';
+  document.body.appendChild(d);
+  rotator(document.getElementById('sprot'));
+  const go=()=>{try{sessionStorage.setItem('ali-in','1');}catch(e){}
+    if(Music.wanted()){Music.start();setTimeout(()=>Music.swell(),300);}
+    const fin=()=>{d.classList.add('out');setTimeout(()=>d.remove(),1100);};
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return;}
+    d.classList.add('play');Cine.play(d,fin);};
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));document.getElementById('enter').onclick=go;document.getElementById('enter').focus({preventScroll:true});
+}
+function view(html,keep){
+  const ci=document.getElementById('chatin');const kp=ci?{v:ci.value,f:document.activeElement===ci}:null;const y=window.scrollY;
+  document.title=NAME+(LANG==='en'?', your murder mystery night':', dein Krimi-Abend');
+  $app.innerHTML=`<div class="top"><a class="brand" href="#/">${brandHTML()}</a><div class="r"><a class="small muted" href="#/beitreten">Code eingeben</a><button class="ghost small" id="lang" aria-label="Sprache / Language">${LANG==='en'?'DE':'EN'}</button>${Music.ok?'<button class="ghost small" id="snd">'+(Music.isOn()?'Ton: an':'Ton: aus')+'</button>':''}</div></div>${html}<div class="foot"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a><span>Hobbyprojekt, alle Figuren sind erfunden.</span></div>`;
+  window.scrollTo(0,keep?y:0);
+  if(kp){const n=document.getElementById('chatin');if(n){n.value=kp.v;if(kp.f){n.focus();try{n.setSelectionRange(kp.v.length,kp.v.length);}catch(e){}}}}
+  if(document.getElementById('chatlist'))bindChat();
+  tickClock();
+}
+let poll=null, lastJson='';
+function stopPoll(){if(poll){clearInterval(poll);poll=null;}lastJson='';clearTimers();}
+
+/* ===== Start ===== */
+async function viewHome(){
+  if(!seen())showSplash();
+  view(`<section class="hero grain"><div class="hs" id="hs"></div><div class="hero-in">
+  <p class="kick">Murder Mystery, 5 bis 20 Spieler, ohne Login</p>
+  <h1 class="hl">Einer von euch<br>war es.</h1>
+  <p class="rot" id="rot2"></p>
+  <div class="cta"><a class="btn primary big" href="#/live">Jetzt mit Fremden spielen</a><a class="btn" href="#/neu">Mit Freunden spielen</a></div>
+  <p class="small muted" style="margin:14px 0 0"><span id="live"></span><a href="#/demo">Demo allein ausprobieren</a></p></div></section>
+  <div class="sec"><h2>So läuft ein Abend</h2>
+  <div class="seg"><i style="flex:4"></i><i style="flex:5"></i><i style="flex:6"></i><i style="flex:5"></i><i style="flex:2.5"></i></div>
+  <div class="segl"><span style="flex:4">Tatnacht</span><span style="flex:5">Alibis</span><span style="flex:6">Beobachtungen</span><span style="flex:5">Twist</span><span style="flex:2.5">Votum</span></div>
+  <p class="small muted" style="margin-top:8px">Mit Fremden etwa 25 Minuten, die Runden laufen automatisch. Mit Freunden so lange ihr wollt.</p></div>
+  <div class="sec"><h2>Die Fälle</h2><div id="cases" class="tiles"><p class="muted">Lade Fälle ...</p></div></div>`);
+  loadCovers().then(u=>slides(document.getElementById('hs'),u));rotator(document.getElementById('rot2'));
+  rpc('alibi_public_rooms').then(r=>{const el=document.getElementById('live');if(!el)return;
+    if(!r||r.error||!Array.isArray(r.rooms)){el.remove();return;}
+    const o=r.rooms.length,l=r.running||0;el.innerHTML=(o||l)?'Gerade: '+o+(o===1?' offene Lobby, ':' offene Lobbys, ')+l+(l===1?' laufende Runde. ':' laufende Runden. '):'Gerade ist niemand wartend. Starte eine Lobby, andere stoßen dazu. ';});
+  const c=await rpc('alibi_list_cases'); const el=document.getElementById('cases'); if(!el) return;
+  const OFF=[{id:'vorhang',title:'Letzter Vorhang',min:5,max:20},{id:'yacht',title:'Todesfall an Bord',min:5,max:8},{id:'dorffest',title:'Der letzte Schuss',min:5,max:16},{id:'hochzeit',title:'Bis dass der Tod uns scheidet',min:5,max:20},{id:'skihuette',title:'Eingeschneit',min:5,max:8},{id:'startup',title:'Der Exit',min:5,max:12},{id:'dinner',title:'Das letzte Menü',min:5,max:10},{id:'klassentreffen',title:'Abi vergessen, Mord nicht',min:5,max:15}];
+  if(c.error||!Array.isArray(c)){el.innerHTML='<p class="muted small" style="margin:0 0 10px;grid-column:1/-1">Offline-Ansicht. Zum Spielen die Seite im Browser öffnen, nicht in der Dateivorschau.</p>'+OFF.map(x=>`<div class="tile">${im(x.id,'cover','')}<div><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler</small></div></div>`).join('');return;}
+  el.innerHTML=c.map(x=>`<a class="tile" href="#/fall/${esc(x.id)}">${im(x.id,'cover','')}<div><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler</small></div></a>`).join('');
+}
+async function viewLive(){
+  view(`<h2>Jetzt mit Fremden spielen</h2><p class="muted">Du kommst in eine offene Lobby. Sobald genug Leute da sind, startet die Runde von selbst.</p>
+  <label for="qn">Dein Name</label><input id="qn" maxlength="18" autocomplete="off" placeholder="Spitzname" value="${esc(lastName())}">
+  <label for="qc">Fall</label><select id="qc"><option value="">Egal, überrasch mich</option></select>
+  <button class="primary big" id="qp" style="margin-top:16px">Schnell beitreten</button>
+  <div class="sec"><h3>Offene Runden</h3><div id="pubs" class="list"><p class="muted">Lade ...</p></div></div>
+  <p class="small muted">Im Chat lesen alle Mitspieler mit. Nimm einen Spitznamen und gib nichts Privates preis.</p>`);
+  const cs=await rpc('alibi_list_cases'),sel=document.getElementById('qc');
+  if(sel&&Array.isArray(cs))cs.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.title;sel.appendChild(o);});
+  const nm=()=>{const n=document.getElementById('qn').value.trim();if(!n){toast('Bitte einen Namen eingeben');return null;}saveName(n);return n;};
+  const qp=document.getElementById('qp');
+  if(qp)qp.onclick=async()=>{const n=nm();if(!n)return;qp.disabled=true;const r=await rpc('alibi_quickplay',{p_name:n,p_token:TOKEN,p_case:document.getElementById('qc').value||null});qp.disabled=false;if(r.error)return toast(r.error);location.hash='#/r/'+r.code;};
+  const load=async()=>{const el=document.getElementById('pubs');if(!el)return;const r=await rpc('alibi_public_rooms');
+    if(!r||r.error||!Array.isArray(r.rooms)){el.innerHTML='<p class="muted">'+esc((r&&r.error)||'Nicht erreichbar')+'</p>';return;}
+    if(!r.rooms.length){el.innerHTML='<p class="muted">Gerade wartet niemand. Drück oben auf Schnell beitreten und eröffne die erste Lobby.</p>';return;}
+    const now=Date.now()/1000+SKEW;
+    el.innerHTML=r.rooms.map(x=>`<div><strong>${esc(x.case)}</strong><div class="small muted">${x.n} von ${x.min} bis ${x.max} Spielern${x.left!=null?', Start in <span class="mono" data-end="'+Math.round(now+x.left)+'"></span>':''}</div><div style="margin-top:6px"><button class="small" data-j="${esc(x.code)}">Beitreten</button></div></div>`).join('');
+    tickClock();
+    el.querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{const n=nm();if(!n)return;const r2=await rpc('alibi_join',{p_code:b.dataset.j,p_name:n,p_token:TOKEN});if(r2.error)return toast(r2.error);location.hash='#/r/'+r2.code;});};
+  await load();poll=setInterval(load,5000);
+}
+async function viewCase(id){
+  view('<p class="muted">Lade ...</p>'); const d=await rpc('alibi_case_preview',{p_case:id});
+  if(!d||d.error||!d.case){return view('<h2>Fall nicht gefunden</h2><a class="btn" href="#/">Zurück</a>');}
+  const c=d.case,core=d.roles.filter(r=>r.core),ext=d.roles.filter(r=>!r.core);
+  const card=r=>`<div>${im(id,r.key,'pt')}<strong>${esc(r.name)}</strong> <span class="muted">${esc(r.job)}</span><div class="small muted">${esc(r.bio)}</div></div>`;
+  view(`${im(id,'cover','cv')}<div class="motto">${esc(c.motto)}</div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.setting)} · ${c.min} bis ${c.max} Spieler</p>
+  <p>${esc(c.intro)}</p>
+  ${GM[id]?'<p class="small muted" style="margin:12px 0">Spielleitung: <strong>'+esc(GM[id].n)+'</strong>, '+esc(GM[id].j)+'</p>':''}<button class="primary big" id="mk">Runde mit diesem Fall erstellen</button>
+  <div class="sec"><h2>Die ${core.length} Verdächtigen</h2><p class="small muted">Einer von ihnen ist der Mörder. Bei weniger als ${c.max} Spielern bleiben nur Zusatzfiguren frei.</p><div class="list">${core.map(card).join('')}</div></div>
+  <div class="sec"><h2>${ext.length} Zeugen und Gäste</h2><div class="list">${ext.map(card).join('')}</div></div>`);
+  document.getElementById('mk').onclick=()=>createRoom(id);
+}
+async function createRoom(id,demo){
+  const r=await rpc('alibi_create_room',{p_case:id,p_token:TOKEN}); if(r.error) return toast(r.error);
+  if(demo){await rpc('alibi_join',{p_code:r.code,p_name:'Du',p_token:TOKEN}); await rpc('alibi_add_bots',{p_code:r.code,p_token:TOKEN,p_n:5});}
+  location.hash='#/r/'+r.code;
+}
+async function viewNew(){
+  view('<h2>Fall wählen</h2><p class="muted">Lade ...</p>'); const c=await rpc('alibi_list_cases');
+  if(!Array.isArray(c)) return view('<h2>Fall wählen</h2><p class="muted">'+esc(c.error||'Fehler')+'</p>');
+  view(`<h2>Welchen Fall spielt ihr?</h2><div class="list">${c.map(x=>`<div>${im(x.id,'cover','cv')}<div class="motto">${esc(x.motto)}</div><h3 style="margin:.1em 0">${esc(x.title)}</h3><p class="muted small">${esc(x.setting)}</p><div class="row"><a class="btn small" href="#/fall/${esc(x.id)}">Vorschau</a><button class="small primary" data-c="${esc(x.id)}">Runde erstellen</button></div></div>`).join('')}</div>`);
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>createRoom(b.dataset.c));
+}
+function viewJoin(code){
+  view(`<h2>Einer Runde beitreten</h2><label for="cd">Code</label><input id="cd" class="mono" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(code||'')}" placeholder="z. B. K7Q2M" style="text-transform:uppercase;letter-spacing:.2em">
+  <label for="nm">Dein Name</label><input id="nm" maxlength="18" autocomplete="off" placeholder="Name"><button class="primary big" id="go" style="margin-top:18px">Beitreten</button>`);
+  document.getElementById('go').onclick=async()=>{const c=document.getElementById('cd').value.trim().toUpperCase(),n=document.getElementById('nm').value.trim();
+    if(!c) return toast('Bitte Code eingeben'); const r=await rpc('alibi_join',{p_code:c,p_name:n,p_token:TOKEN}); if(r.error) return toast(r.error); location.hash='#/r/'+r.code;};
+}
+
+/* ===== Raum ===== */
+let tab='me', curTick=null;
+async function viewRoom(code){
+  stopPoll(); view('<p class="muted">Verbinde ...</p>');
+  const tick=async()=>{const s=await rpc('alibi_state',{p_code:code,p_token:TOKEN});
+    if(s.error){stopPoll();return view(`<h2>${esc(s.error)}</h2><a class="btn" href="#/beitreten">Anderen Code eingeben</a>`);}
+    if(s.now!=null){SKEW=s.now-Date.now()/1000;delete s.now;}
+    const j=JSON.stringify(s); if(j===lastJson) return; lastJson=j; renderRoom(s); addLeave(s);};
+  if(CHAT.code!==code)CHAT={code:code,msgs:[],last:0,seen:0,busy:false};
+  curTick=tick; await tick(); poll=setInterval(tick,3000); chatPoll(); TIMERS.push(setInterval(chatPoll,3000));
+}
+const refresh=()=>{lastJson='';};
+async function act(name,args){const r=await rpc(name,args);if(r.error)toast(r.error);refresh();if(curTick)await curTick();return r;}
+function addLeave(s){
+  if(!s.me||s.is_host&&!s.public)return; const app=document.getElementById('app')||$app; if(!app||document.getElementById('leave'))return;
+  const w=document.createElement('p');w.style.cssText='text-align:center;margin:28px 0 8px';w.innerHTML='<button class="ghost small" id="leave">Runde verlassen</button>';app.appendChild(w);
+  const b=w.firstChild;let armed=false;b.onclick=async()=>{if(!armed){armed=true;b.textContent='Wirklich verlassen?';setTimeout(()=>{armed=false;b.textContent='Runde verlassen';},4000);return;}
+    b.disabled=true;await rpc('alibi_leave',{p_code:s.code,p_token:TOKEN});stopPoll();location.hash='#/';};
+}
+function renderRoom(s){
+  const c=s.case, me=s.me, host=s.is_host;
+  const head=`<div class="motto">${esc(c.motto)}</div><h2 style="margin-bottom:.2em">${esc(c.title)}</h2><p class="muted small">Raumcode <span class="mono">${esc(s.code)}</span> · ${s.players.length} Spieler${s.public?' · öffentliche Runde':''}</p>`;
+  if(s.phase==='lobby') return renderLobby(s,head);
+  if(!me) return view(head+`<div class="box warn"><p>Die Runde läuft bereits und du bist nicht dabei.</p></div>`);
+  const un=CHAT.msgs.filter(m=>m.id>CHAT.seen&&!m.me).length;
+  const tabs=[['me','Meine Figur'],['proof','Beweise'],['cast','Wer ist wer']]; if(host) tabs.push(['host','Spielleiter']);
+  tabs.push(['chat','Chat<i>'+(un?' ('+un+')':'')+'</i>']);
+  if(s.phase==='vote'||s.phase==='reveal') tabs.push(['vote',s.phase==='vote'?'Abstimmung':'Auflösung']);
+  if((s.phase==='vote'||s.phase==='reveal')&&window.__lastPhase!==s.phase) tab='vote';
+  window.__lastPhase=s.phase;
+  if(!tabs.find(t=>t[0]===tab)) tab='me';
+  let body='';
+  if(tab==='me') body=myCard(s);
+  else if(tab==='proof') body=proof(s);
+  else if(tab==='cast') body=cast(s);
+  else if(tab==='host') body=hostPanel(s);
+  else if(tab==='vote') body=voteView(s);
+  else if(tab==='chat') body=chatBox(true);
+  view(head+pubBanner(s)+`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')}</div>${body}`,true);
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;lastJson='';renderRoom(s);});
+  bindRoom(s);
+}
+function renderLobby(s,head){
+  const c=s.case, me=s.me, host=s.is_host, n=s.players.length, ok=n>=c.min;
+  const link=base()+'#/r/'+s.code;
+  const joinForm=!me?`<div class="box"><label for="nm">Dein Name</label><input id="nm" maxlength="18" autocomplete="off" placeholder="Name" value="${esc(lastName())}"><button class="primary" id="jn" style="margin-top:10px;width:100%">${host?'Ich spiele auch mit':'Beitreten'}</button></div>`:'';
+  const mine=me?`<div class="sec"><h3>Deine Figur</h3>${im(c.id,me.key||me.role_key,'pb')}<p class="status" style="margin:0">${esc(me.role)}</p><p class="muted" style="margin:0">${esc(me.job)} · ${me.core?'<span class="tag core">Verdächtig</span>':'<span class="tag">Zeuge</span>'}</p><p>${esc(me.bio)}</p><p class="small muted">Geheimnisse, Alibi und Auftrag bekommst du, sobald der Spielleiter die Runde startet.</p></div>`:'';
+  const roster=s.players.map(p=>{
+    const sel=host?`<select data-a="${esc(p.id)}" aria-label="Figur für ${esc(p.name)}">${s.cast.map(x=>`<option value="${esc(x.key)}" ${x.key===p.role_key?'selected':''}>${esc(x.name)} (${x.core?'Verdächtig':'Zeuge'})${x.taken_by&&x.key!==p.role_key?' ↔ '+esc(x.taken_by):''}</option>`).join('')}</select>`:'';
+    return `<div><strong>${esc(p.name)}</strong> <span class="muted">spielt ${esc(p.role)}</span>${sel?`<div style="margin-top:6px">${sel}</div>`:''}</div>`;}).join('');
+  const pubInfo=s.public?`<div class="banner"><strong>Öffentliche Runde</strong><br><span class="small muted">Fremde können beitreten. Start automatisch${s.lobby_ends?', in <span class="mono" data-end="'+s.lobby_ends+'"></span>':' sobald jemand da ist'}.</span><br><span class="small muted">Freie Plätze bis ${c.min} besetzen Computerfiguren mit dem Zusatz (Bot).</span></div>`:'';
+  view(`${head}${pubInfo}
+  <div class="box"><p class="small muted" style="margin:0">Code zum Beitreten</p><div class="code">${esc(s.code)}</div>
+    <div class="row" style="margin-top:8px"><button class="small" id="cc">Code kopieren</button><button class="small" id="cl">Link kopieren</button><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(LANG==='en'?NAME+', murder mystery night: '+trs(c.title)+'. Join the round, code '+s.code+': '+link:NAME+', Krimi-Abend: '+c.title+'. Tritt der Runde bei, Code '+s.code+': '+link)}">WhatsApp</a></div></div>
+  ${joinForm}${mine}
+  <div class="sec"><h3>Wer ist dabei (${n} von ${c.min} bis ${c.max})</h3>${n?'<div class="list">'+roster+'</div>':'<p class="muted">Noch niemand. Teile den Code.</p>'}
+    ${host?'<p class="small muted" style="margin-top:10px">Du kannst die Figuren hier schon tauschen. Wählst du eine Figur, die jemand anderes hat, tauschen beide.</p>':''}</div>
+  ${host&&GM[c.id]?'<div class="box"><p class="small muted" style="margin:0">Spielleitung</p><strong>'+esc(GM[c.id].n)+'</strong> <span class="muted small">'+esc(GM[c.id].j)+'</span><p class="small muted" style="margin:4px 0 0">Du führst durch den Abend. Die Spielleitung ist keine Verdächtige und kann nicht der Täter sein.</p></div>':""}${host?`<div class="sec"><button class="primary big" id="start" ${ok?'':'disabled'}>${ok?'Runde starten':'Noch '+(c.min-n)+' Spieler nötig'}</button>
+    <div class="row" style="margin-top:10px"><button class="small ghost" id="bots">Testspieler hinzufügen (Demo)</button><button class="small ghost" id="pubtog">${s.public?'Wieder privat stellen':'Für Fremde öffnen'}</button></div></div>`:`<div class="box warn"><p style="margin:0">${s.public?'Die Runde startet automatisch, sobald genug Spieler da sind.':'Warte auf den Start durch den Spielleiter.'}</p></div>`}
+  ${me?'<div class="sec"><h3>Chat</h3>'+chatBox(false)+'</div>':''}
+  <div class="sec"><h3>Vorschau: alle Figuren</h3><div class="list">${s.cast.map(x=>`<div>${im(c.id,x.key,'pt')}<strong>${esc(x.name)}</strong> <span class="tag ${x.core?'core':''}">${x.core?'Verdächtig':'Zeuge'}</span> ${x.taken_by?'<span class="small muted">gespielt von '+esc(x.taken_by)+'</span>':''}<div class="muted small">${esc(x.job)}. ${esc(x.bio)}</div></div>`).join('')}</div></div>`,true);
+  document.getElementById('cc').onclick=()=>copy(s.code);document.getElementById('cl').onclick=()=>copy(link);
+  const jn=document.getElementById('jn'); if(jn) jn.onclick=async()=>{const nv=document.getElementById('nm').value;saveName(nv.trim());const r=await rpc('alibi_join',{p_code:s.code,p_name:nv,p_token:TOKEN});if(r.error)toast(r.error);refresh();if(curTick)await curTick();};
+  document.querySelectorAll('[data-a]').forEach(e=>e.onchange=()=>act('alibi_host_assign',{p_code:s.code,p_token:TOKEN,p_player:e.dataset.a,p_role:e.value}));
+  const st=document.getElementById('start'); if(st) st.onclick=()=>{if(confirm(trs('Runde jetzt starten? Danach sind die Figuren fest.'))) act('alibi_host_set',{p_code:s.code,p_token:TOKEN,p_phase:'play',p_round:0});};
+  const bt=document.getElementById('bots'); if(bt) bt.onclick=()=>act('alibi_add_bots',{p_code:s.code,p_token:TOKEN,p_n:5});
+  const pt=document.getElementById('pubtog'); if(pt) pt.onclick=()=>act('alibi_set_public',{p_code:s.code,p_token:TOKEN,p_public:!s.public});
+}
+function myCard(s){
+  const me=s.me, sec=me.secret||{}, r1=sec.r1||{};
+  let h=`${im(s.case.id,me.key||me.role_key,'pb')}<p class="muted small" style="margin:0">Du spielst</p><h2 style="margin-bottom:.1em">${esc(me.role)}</h2><p class="muted">${esc(me.job)}</p><p>${esc(me.bio)}</p><hr class="rule" style="clear:both">`;
+  h+= me.murderer?`<p class="status bad">Du bist der Mörder.</p><p>${esc(r1.deed||'')}</p>`:`<p class="status">Du bist unschuldig.</p><p class="muted">Hilf, den Täter zu finden.</p>`;
+  if(r1.alibi) h+=`<h3>Dein Alibi</h3><p>${esc(r1.alibi)}</p><h3>Dein Verhältnis zum Opfer</h3><p>${esc(r1.relation)}</p><h3>Dein Geheimnis</h3><p>${esc(r1.secret)}</p><div class="box warn"><strong>${esc(r1.goal||'')}</strong></div>`;
+  if(s.round>=2&&sec.r2) h+=`<h3>Deine Beobachtungen</h3>`+sec.r2.map(x=>`<div class="box"><strong>${esc(x.t)}</strong><br>${esc(x.x)}</div>`).join('');
+  if(s.round>=3&&sec.r3) h+=`<h3>Dein Beitrag in Runde 3</h3>`+sec.r3.map(x=>`<div class="box ${/Twist/.test(x.t)?'':''}"><strong>${esc(x.t)}</strong><br>${esc(x.x)}</div>`).join('');
+  if(s.round<3) h+=`<p class="small muted">Weitere Hinweise schalten sich frei, wenn der Spielleiter die nächste Runde startet.</p>`;
+  return h;
+}
+function evItem(e){
+  const cls=/PLOT-TWIST/.test(e.title)?'twist':e.kind==='event'?'event':e.kind==='newspaper'?'paper':'';
+  const k={audio:'Audio',video:'Video',photo:'Foto',newspaper:'Zeitung',event:'Ereignis'}[e.kind]||e.kind;
+  let media='';
+  if(e.kind==='audio'&&e.media) media=`<audio controls src="${esc(e.media)}"></audio>`;
+  else if(e.kind==='video'&&e.media) media=`<video controls playsinline src="${esc(e.media)}"></video>`;
+  else if(e.kind==='photo') media=e.media?`<img class="ev" alt="${esc(e.title)}" src="${esc(e.media)}" onerror="this.outerHTML='<div class=&quot;ph&quot;>Bild folgt</div>'">`:`<div class="ph">Bild folgt</div>`;
+  return `<div class="${cls}" style="margin:0 0 16px"><span class="tag">${k} · Runde ${e.round}</span><h3>${esc(e.title)}</h3>${media}<p style="margin:0">${esc(e.body)}</p></div>`;
+}
+function proof(s){const ev=(s.evidence||[]).slice().reverse();return ev.length?ev.map(evItem).join(''):'<p class="muted">Noch keine Beweise.</p>';}
+function cast(s){
+  const byKey={}; s.players.forEach(p=>byKey[p.role_key]=p);
+  return `<p class="small muted">Alle Figuren am Tisch. Die Verdächtigen sind markiert.</p><div class="list">${s.cast.map(x=>`<div>${im(s.case.id,x.key,'pt')}<strong>${esc(x.name)}</strong> <span class="tag ${x.core?'core':''}">${x.core?'Verdächtig':'Zeuge'}</span><div class="small">${byKey[x.key]?'gespielt von '+esc(byKey[x.key].name):'<span class="muted">nicht besetzt</span>'}</div><div class="muted small">${esc(x.job)}. ${esc(x.bio)}</div></div>`).join('')}</div>`;
+}
+function gmCard(s){const g=GM[s.case.id];if(!g)return '';const r=s.round;const line=s.phase==='play'&&r===3?g.v:(r===0?g.o:'');return `<div class="assist" style="border-left-color:var(--accent);overflow:hidden">${im(s.case.id,'spielleiter','pt')}<p class="tag" style="margin:0">Spielleitung, nie verdächtig</p><h3 style="color:var(--text);margin:.1em 0">${esc(g.n)}</h3><p class="muted small" style="margin:0">${esc(g.j)}</p>${line?`<p style="clear:both;margin:10px 0 0"><span class="tag">Zum Vorlesen</span><br>${esc(line)}</p>`:''}</div>`;}
+function pubBanner(s){
+  if(!s.public||!s.phase_ends)return '';
+  const g=GM[s.case.id]||{},r=s.round;let lab,t;
+  if(s.phase==='play'){lab='Runde '+(r+1)+' von 4, '+ROUNDS[r];t=r===0?g.o:(r===3?GUIDE[3][1]+' '+(g.v||''):GUIDE[r][1]);}
+  else if(s.phase==='vote'){lab='Abstimmung';t=g.v||'Wer war es?';}
+  else return '';
+  return `<div class="banner"><span class="tag">${esc(lab)}, noch <span data-end="${s.phase_ends}"></span></span><p class="small" style="margin:6px 0 0"><strong>${esc(g.n||'Spielleitung')}:</strong> ${esc(t||'')}</p></div>`;
+}
+const chatBox=tall=>`<div class="chat" id="chatlist" ${tall?'':'style="height:190px;min-height:0"'}></div><div class="row" style="flex-wrap:nowrap"><input id="chatin" maxlength="200" autocomplete="off" placeholder="Nachricht an die Runde"><button class="primary" id="chatsend" style="flex:0 0 auto">Senden</button></div><p class="small muted" style="margin:8px 0 0">Alle in der Runde lesen mit. <a href="mailto:nadinokil.contact@gmail.com?subject=${encodeURIComponent(NAME+' melden, Raum '+(CHAT.code||''))}">Problem melden</a></p>`;
+function paintChat(force){
+  const l=document.getElementById('chatlist');if(!l)return;
+  const near=l.scrollHeight-l.scrollTop-l.clientHeight<80;
+  const MU=muted();const vis=CHAT.msgs.filter(m=>m.me||!MU.includes(m.pid));l.innerHTML=vis.length?vis.map(m=>'<p class="'+(m.me?'me':'')+'"><b>'+esc(m.name)+'</b> '+esc(m.msg)+(m.me||!m.pid?'':' <a href="#" class="small muted" data-mute="'+esc(m.pid)+'">stumm</a>')+'</p>').join(''):'<p class="muted small">Noch nichts geschrieben. Sag Hallo.</p>';
+  if(force||near)l.scrollTop=l.scrollHeight;
+}
+function muted(){try{return JSON.parse(sessionStorage.getItem('ali-mute')||'[]');}catch(e){return [];}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-mute]');if(!a)return;e.preventDefault();const m=muted();m.push(a.dataset.mute);try{sessionStorage.setItem('ali-mute',JSON.stringify(m));}catch(x){}paintChat(false);});
+function bindChat(){
+  const inp=document.getElementById('chatin'),b=document.getElementById('chatsend');if(!inp||!b)return;
+  CHAT.seen=CHAT.last;paintChat(true);
+  const send=async()=>{const v=inp.value.trim();if(!v)return;inp.value='';const r=await rpc('alibi_chat_send',{p_code:CHAT.code,p_token:TOKEN,p_msg:v});if(r.error){toast(r.error);inp.value=v;return;}await chatPoll();};
+  b.onclick=send;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send();}};
+}
+async function chatPoll(){
+  if(CHAT.busy||!CHAT.code)return;CHAT.busy=true;
+  const r=await rpc('alibi_chat_list',{p_code:CHAT.code,p_token:TOKEN,p_after:CHAT.last});CHAT.busy=false;
+  if(!r||!Array.isArray(r.msgs)||!r.msgs.length)return;
+  CHAT.msgs=CHAT.msgs.concat(r.msgs).slice(-200);CHAT.last=CHAT.msgs[CHAT.msgs.length-1].id;
+  if(document.getElementById('chatlist')){CHAT.seen=CHAT.last;paintChat(false);}
+  else{const n=CHAT.msgs.filter(m=>m.id>CHAT.seen&&!m.me).length;document.querySelectorAll('[data-t=chat] i').forEach(e=>e.textContent=n?' ('+n+')':'');}
+}
+function hostPanel(s){
+  const r=s.round, g=GUIDE[Math.min(r,3)];
+  let h=gmCard(s)+`<div class="assist"><h3>Assistent: ${esc(g[0])}</h3><p>${esc(g[1])}</p><p class="small muted" style="margin:0">Richtwert: ${esc(g[2])}</p></div>`;
+  if(s.phase==='play'){
+    h+=`<div class="row"><button id="prev" ${r===0?'disabled':''}>Eine Runde zurück</button>`+(r<3?`<button class="primary" id="next">Runde ${r+1} starten: ${esc(ROUNDS[r+1])}</button>`:`<button class="primary" id="tovote">Zur Abstimmung</button>`)+`</div>`;
+    h+=`<p class="small muted" style="margin-top:10px">Neue Beweise und Hinweise erscheinen bei allen automatisch.</p>`;
+  }
+  h+=`<hr class="rule"><p class="small muted">Spieler: ${s.players.length}. Abgestimmt: ${s.voted}.</p>`;
+  return h;
+}
+function voteView(s){
+  const me=s.me, core=s.cast.filter(x=>x.core);
+  if(s.phase==='reveal'){
+    const tally=s.tally||{}, total=Object.values(tally).reduce((a,b)=>a+b,0)||0;
+    const top=Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0];
+    const mk=s.murderer_key, mname=(s.cast.find(x=>x.key===mk)||{}).name, win=top===mk;
+    return `<div class="box ${win?'ok':''}"><strong>${win?'Die Runde hat den Mörder gefunden.':'Der Mörder ist entkommen.'}</strong></div>
+      <h2>${esc((s.solution||{}).headline||mname||'')}</h2><p>${esc((s.solution||{}).text||'')}</p>
+      <h3>Die Hinweise</h3>${((s.solution||{}).clues||[]).map(x=>`<div class="box"><p style="margin:0">${esc(x)}</p></div>`).join('')}
+      <h3>So wurde abgestimmt</h3>${core.map(x=>`<div class="small">${esc(x.name)}: ${tally[x.key]||0} Stimme(n)<div class="bar"><i style="width:${total?Math.round((tally[x.key]||0)/total*100):0}%"></i></div></div>`).join('')}<div class="row" style="margin-top:18px"><a class="btn primary" href="#/live">Neue Runde mit Fremden</a><a class="btn" href="#/">Zur Startseite</a></div>`;
+  }
+  const mine=me.vote;
+  let h=`<h2>Wer war es?</h2><p class="muted">Stimme für einen der Verdächtigen ab. Du kannst deine Wahl ändern, bis der Spielleiter auflöst.</p>`;
+  h+=core.filter(x=>x.key!==me.role_key).map(x=>`<button class="vote ${mine===x.key?'on':''}" data-v="${esc(x.key)}"><strong>${esc(x.name)}</strong><br><span class="small muted">${esc(x.job)}</span></button>`).join('');
+  h+=`<p class="small muted">${s.voted} von ${s.players.length} haben abgestimmt.</p>`;
+  if(s.is_host) h+=`<button class="primary big" id="reveal" style="margin-top:14px">Auflösung zeigen</button>`;
+  return h;
+}
+function bindRoom(s){
+  const code=s.code,t=TOKEN;
+  const set=(p,r)=>act('alibi_host_set',{p_code:code,p_token:t,p_phase:p,p_round:r});
+  const n=document.getElementById('next'); if(n) n.onclick=()=>set('play',s.round+1);
+  const p=document.getElementById('prev'); if(p) p.onclick=()=>set('play',s.round-1);
+  const v=document.getElementById('tovote'); if(v) v.onclick=()=>{set('vote',3);};
+  const rv=document.getElementById('reveal'); if(rv) rv.onclick=()=>{if(confirm(trs('Auflösung jetzt für alle zeigen?')))set('reveal',3);};
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act('alibi_vote',{p_code:code,p_token:t,p_target:b.dataset.v}));
+}
+
+/* ===== Rechtliches ===== */
+function viewImpressum(){if(LANG==='en')return view(`<h2>Legal notice</h2><p>Operator of this private, non-commercial service:</p><p>Nadin Okil<br>Berlin</p><p>Contact by e-mail: nadinokil.contact@gmail.com</p><p class="muted small">${esc(NAME)} is a private game project. All characters, names and plots of the cases are fictional. Any resemblance to living or deceased persons is coincidental. The operators of external links (for example WhatsApp) are responsible for their own content.</p>`);view(`<h2>Impressum</h2><p>Angaben zum Betreiber dieses privaten, nicht kommerziellen Angebots:</p><p>Nadin Okil<br>Berlin</p><p>Kontakt per E-Mail: nadinokil.contact@gmail.com</p><p class="muted small">${esc(NAME)} ist ein privates Spieleprojekt. Alle Figuren, Namen und Handlungen der Fälle sind frei erfunden. Ähnlichkeiten mit lebenden oder verstorbenen Personen sind zufällig. Für externe Links (zum Beispiel WhatsApp) sind deren Betreiber verantwortlich.</p>`);}
+function viewDatenschutz(){if(LANG==='en')return view(`<h2>Privacy</h2><h3>In short</h3><p>${esc(NAME)} needs no account and no login. There is no tracking, no advertising and no cookies. So that you can play together, the app does store game data on a server.</p><h3>What is stored</h3><p>When you create or join a round: the room code, the name you enter (a nickname is fine), the assigned character, your vote and a random device ID. This ID lives in your browser's local storage and puts you back in your round after a reload. It is not linked to you as a person.</p><h3>Chat and public rounds</h3><p>Every round has a chat. Your messages (up to 200 characters) are stored together with your name and read by all players. In public rounds these can be people you do not know, so do not write private data. The list of open rounds shows only the case, number of players and start time, no names. You can report abuse with the link "Report a problem" in the chat.</p><h3>Music</h3><p>The background music is generated in your browser. No files or third-party services are loaded for it. Your sound preference and language choice are remembered locally in the browser.</p><h3>Where the data lives</h3><p>The data is stored in a database at Supabase (server location Frankfurt, EU). The page itself is delivered by a hosting service that briefly stores technically necessary access data such as the IP address in server logs. The legal basis is Art. 6(1)(f) GDPR (operating the game). If you enter names of other people, please get their consent first.</p><h3>Deletion</h3><p>Rounds and all related data (names, characters, votes, chat messages) are deleted automatically once they are older than three days and a new round is created somewhere. You can delete the local ID at any time in your browser settings.</p><h3>WhatsApp button</h3><p>Tapping "WhatsApp" opens WhatsApp with a prepared text. No data is sent automatically. From then on WhatsApp's terms apply.</p><h3>Your rights</h3><p>You have the right to access, rectification, erasure and to lodge a complaint with a supervisory authority. Write to nadinokil.contact@gmail.com and state the room code.</p>`);view(`<h2>Datenschutz</h2>
+<h3>Kurz gesagt</h3><p>${esc(NAME)} braucht kein Konto und kein Login. Es gibt kein Tracking, keine Werbung und keine Cookies. Damit ihr gemeinsam spielen könnt, speichert die App aber Spieldaten auf einem Server.</p>
+<h3>Welche Daten gespeichert werden</h3><p>Beim Erstellen oder Beitreten einer Runde: der Raumcode, der Name, den du eingibst (bitte ruhig einen Spitznamen nehmen), die zugeteilte Figur, deine Abstimmung und eine zufällige Geräte-Kennung. Diese Kennung liegt im lokalen Speicher deines Browsers und sorgt dafür, dass du nach dem Neuladen wieder in deiner Runde bist. Sie ist nicht mit deiner Person verknüpft.</p>
+<h3>Chat und öffentliche Runden</h3><p>In jeder Runde gibt es einen Chat. Deine Nachrichten (bis 200 Zeichen) werden zusammen mit deinem Namen gespeichert und von allen Mitspielern gelesen. In öffentlichen Runden können das dir unbekannte Personen sein. Schreibe deshalb keine privaten Daten. In der Liste offener Runden stehen nur Fall, Spielerzahl und Startzeit, keine Namen. Missbrauch kannst du über den Link „Problem melden“ im Chat melden.</p><h3>Musik</h3><p>Die Hintergrundmusik wird beim Aufruf im Browser erzeugt. Es werden dafür keine Dateien oder Dienste Dritter geladen. Dein Ton-Wunsch wird lokal im Browser gemerkt.</p><h3>Wo die Daten liegen</h3><p>Die Daten liegen in einer Datenbank bei Supabase (Serverstandort Frankfurt, EU). Die Seite selbst wird über einen Hosting-Dienst ausgeliefert, der technisch notwendige Zugriffsdaten wie die IP-Adresse kurzzeitig in Server-Logs speichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Betrieb des Spiels). Wenn du Namen anderer Personen eingibst, hole bitte vorher deren Einverständnis ein.</p>
+<h3>Löschung</h3><p>Runden und alle zugehörigen Daten (Namen, Figuren, Stimmen, Chatnachrichten) werden automatisch gelöscht, sobald sie älter als drei Tage sind und irgendwo eine neue Runde erstellt wird. Du kannst die lokale Kennung jederzeit in den Browsereinstellungen löschen.</p>
+<h3>WhatsApp-Button</h3><p>Ein Tipp auf „WhatsApp“ öffnet WhatsApp mit einem vorbereiteten Text. Es werden keine Daten automatisch gesendet. Ab dann gelten die Bestimmungen von WhatsApp.</p>
+<h3>Deine Rechte</h3><p>Du hast ein Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei einer Aufsichtsbehörde. Schreib dazu an nadinokil.contact@gmail.com und nenne den Raumcode.</p>`);}
+
+/* ===== Router ===== */
+function route(){
+  stopPoll(); window.__lastPhase=null;
+  const h=location.hash.replace(/^#\/?/,''); const [pg,arg]=h.split('/');
+  Music.level(pg==='r'?.4:1);
+  if(!pg) return viewHome();
+  if(pg==='live') return viewLive();
+  if(pg==='neu') return viewNew();
+  if(pg==='beitreten') return viewJoin(arg);
+  if(pg==='fall') return viewCase(arg);
+  if(pg==='demo') return createRoom('vorhang',true);
+  if(pg==='r') return viewRoom((arg||'').toUpperCase());
+  if(pg==='impressum') return viewImpressum();
+  if(pg==='datenschutz') return viewDatenschutz();
+  viewHome();
+}
+/* ===== Sprache: Englisch ===== */
+const EN_CASES={'Das letzte Menü':'The Last Course','Zahlen lügen nicht, Menschen schon':'Numbers do not lie, people do','Gourmetrestaurant Weinhaus Grauer, Vorstandsdinner im Separee':'Gourmet restaurant Weinhaus Grauer, board dinner in the private dining room','Der letzte Schuss':'The Last Shot','Hier weiß jeder alles, nur nicht, wer es war':'Everyone knows everything here, except who did it','Schützenfest in Oberhofen, Festzelt am Dorfplatz':'Shooting festival in Oberhofen, beer tent on the village square','Bis dass der Tod uns scheidet':'Till Death Do Us Part','Wer Einwände hat, spricht jetzt':'Speak now or forever hold your peace','Gut Eichenhof, Brandenburg, Hochzeitsabend':'Eichenhof estate, Brandenburg, wedding night','Abi vergessen, Mord nicht':'Graduation Forgotten, Murder Not','Manche Noten vergisst man nie':'Some grades you never forget','Zwanzig Jahre Abi, Feier in der alten Schulaula und Turnhalle':'Twenty years since graduation, party in the old school hall and gym','Eingeschneit':'Snowed In','Niemand kommt rein, niemand kommt raus':'Nobody gets in, nobody gets out','Almhütte Hochjoch, tief verschneit, Skiwochenende':'Hochjoch alpine hut, deep in snow, ski weekend','Der Exit':'The Exit','Exit um jeden Preis':'Exit at any price','Dachterrasse eines Berliner Start-ups, Exit-Party':'Rooftop terrace of a Berlin startup, exit party','Letzter Vorhang':'Final Curtain','Die Show muss weitergehen':'The show must go on','Theater an der Spree, Berlin, Premierennacht':'Theater an der Spree, Berlin, opening night','Todesfall an Bord':'Death on Board','Alle sitzen im selben Boot':'We are all in the same boat','Luxusyacht Sirena vor Mallorca, 60. Geburtstag des Reeders':'Luxury yacht Sirena off Mallorca, the shipowner\'s 60th birthday'};
+const EN_UI={'Überspringen':'Skip','Code eingeben':'Enter code','Ton: aus':'Sound: off','Ton: an':'Sound: on','Runde verlassen':'Leave round','Wirklich verlassen?':'Really leave?','stumm':'mute','Impressum':'Legal notice','Datenschutz':'Privacy','Hobbyprojekt, alle Figuren sind erfunden.':'Hobby project, all characters are fictional.','Murder Mystery für 5 bis 20 Spieler':'Murder mystery for 5 to 20 players','Eintreten':'Enter','Mit Ton. Oben rechts lässt er sich abstellen.':'With sound. You can turn it off at the top right.','Willkommen':'Welcome','Murder Mystery, 5 bis 20 Spieler, ohne Login':'Murder mystery, 5 to 20 players, no login','Einer von euch':'One of you','war es.':'did it.','Jetzt mit Fremden spielen':'Play with strangers now','Mit Freunden spielen':'Play with friends','Demo allein ausprobieren':'Try the demo alone','So läuft ein Abend':'How an evening works','Tatnacht':'Night of the crime','Alibis':'Alibis','Beobachtungen':'Observations','Twist':'Twist','Votum':'Vote','Mit Fremden etwa 25 Minuten, die Runden laufen automatisch. Mit Freunden so lange ihr wollt.':'With strangers about 25 minutes, the rounds run automatically. With friends as long as you like.','Die Fälle':'The cases','Lade Fälle ...':'Loading cases ...','Keine Fälle':'No cases','Gerade ist niemand wartend. Starte eine Lobby, andere stoßen dazu.':'Nobody is waiting right now. Start a lobby and others will join.','Du kommst in eine offene Lobby. Sobald genug Leute da sind, startet die Runde von selbst.':'You join an open lobby. As soon as enough people are there, the round starts by itself.','Dein Name':'Your name','Spitzname':'Nickname','Fall':'Case','Egal, überrasch mich':'Any, surprise me','Schnell beitreten':'Quick join','Offene Runden':'Open rounds','Lade ...':'Loading ...','Im Chat lesen alle Mitspieler mit. Nimm einen Spitznamen und gib nichts Privates preis.':'All players can read the chat. Use a nickname and do not share anything private.','Bitte einen Namen eingeben':'Please enter a name','Gerade wartet niemand. Drück oben auf Schnell beitreten und eröffne die erste Lobby.':'Nobody is waiting right now. Tap Quick join above and open the first lobby.','Beitreten':'Join','Nicht erreichbar':'Not reachable','Fall nicht gefunden':'Case not found','Zurück':'Back','Spielleitung:':'Game master:','Runde mit diesem Fall erstellen':'Create a round with this case','Fall wählen':'Choose a case','Fehler':'Error','Welchen Fall spielt ihr?':'Which case are you playing?','Vorschau':'Preview','Runde erstellen':'Create round','Einer Runde beitreten':'Join a round','Code':'Code','z. B. K7Q2M':'e.g. K7Q2M','Name':'Name','Bitte Code eingeben':'Please enter the code','Verbinde ...':'Connecting ...','Anderen Code eingeben':'Enter another code','Raumcode':'Room code','Die Runde läuft bereits und du bist nicht dabei.':'The round is already running and you are not part of it.','Meine Figur':'My character','Beweise':'Evidence','Wer ist wer':'Who is who','Spielleiter':'Host','Abstimmung':'Voting','Auflösung':'Reveal','Ich spiele auch mit':'I am playing too','Deine Figur':'Your character','Verdächtig':'Suspect','Zeuge':'Witness','Geheimnisse, Alibi und Auftrag bekommst du, sobald der Spielleiter die Runde startet.':'You get your secrets, alibi and task as soon as the host starts the round.','Öffentliche Runde':'Public round','öffentliche Runde':'public round','Code zum Beitreten':'Code to join','Code kopieren':'Copy code','Link kopieren':'Copy link','Kopiert':'Copied','Kopieren nicht möglich':'Copying not possible','Noch niemand. Teile den Code.':'Nobody yet. Share the code.','Du kannst die Figuren hier schon tauschen. Wählst du eine Figur, die jemand anderes hat, tauschen beide.':'You can already swap characters here. If you pick a character someone else has, you swap.','Spielleitung':'Game master','Du führst durch den Abend. Die Spielleitung ist keine Verdächtige und kann nicht der Täter sein.':'You guide the evening. The game master is not a suspect and cannot be the culprit.','Runde starten':'Start round','Testspieler hinzufügen (Demo)':'Add test players (demo)','Wieder privat stellen':'Make private again','Für Fremde öffnen':'Open to strangers','Die Runde startet automatisch, sobald genug Spieler da sind.':'The round starts automatically as soon as enough players are there.','Warte auf den Start durch den Spielleiter.':'Waiting for the host to start.','Chat':'Chat','Vorschau: alle Figuren':'Preview: all characters','Runde jetzt starten? Danach sind die Figuren fest.':'Start the round now? After that the characters are fixed.','Du spielst':'You play','Du bist der Mörder.':'You are the murderer.','Du bist unschuldig.':'You are innocent.','Hilf, den Täter zu finden.':'Help find the culprit.','Dein Alibi':'Your alibi','Dein Verhältnis zum Opfer':'Your relationship to the victim','Dein Geheimnis':'Your secret','Deine Beobachtungen':'Your observations','Dein Beitrag in Runde 3':'Your contribution in round 3','Weitere Hinweise schalten sich frei, wenn der Spielleiter die nächste Runde startet.':'More clues unlock when the host starts the next round.','Audio':'Audio','Video':'Video','Foto':'Photo','Zeitung':'Newspaper','Ereignis':'Event','Bild folgt':'Image coming soon','Noch keine Beweise.':'No evidence yet.','Alle Figuren am Tisch. Die Verdächtigen sind markiert.':'All characters at the table. The suspects are marked.','nicht besetzt':'not cast','Spielleitung, nie verdächtig':'Game master, never a suspect','Zum Vorlesen':'To read aloud','Nachricht an die Runde':'Message to the round','Senden':'Send','Alle in der Runde lesen mit.':'Everyone in the round can read this.','Problem melden':'Report a problem','Noch nichts geschrieben. Sag Hallo.':'Nothing written yet. Say hello.','Eine Runde zurück':'One round back','Zur Abstimmung':'Go to voting','Neue Beweise und Hinweise erscheinen bei allen automatisch.':'New evidence and clues appear for everyone automatically.','Die Runde hat den Mörder gefunden.':'The round found the murderer.','Der Mörder ist entkommen.':'The murderer got away.','Die Hinweise':'The clues','So wurde abgestimmt':'How the vote went','Neue Runde mit Fremden':'New round with strangers','Zur Startseite':'To the start page','Wer war es?':'Who did it?','Stimme für einen der Verdächtigen ab. Du kannst deine Wahl ändern, bis der Spielleiter auflöst.':'Vote for one of the suspects. You can change your choice until the host reveals.','Auflösung zeigen':'Show the reveal','Auflösung jetzt für alle zeigen?':'Show the reveal to everyone now?','Server nicht erreichbar':'Server not reachable','Keine Verbindung. Bitte Internet prüfen.':'No connection. Please check your internet.','Nur der Spielleiter darf das':'Only the host may do that','Nur in der Lobby':'Only in the lobby','Ungültiges Gerät':'Invalid device','Rolle nicht gefunden':'Character not found','Rollen lassen sich nur vor dem Start ändern':'Characters can only be changed before the start','Spieler nicht gefunden':'Player not found','Ungültiger Schritt':'Invalid step','Diesen Code gibt es nicht':'This code does not exist','Die Runde läuft schon':'The round is already running','Die Runde ist voll':'The round is full','Keine Rolle mehr frei':'No character left','Die Abstimmung ist nicht offen':'Voting is not open','Du bist nicht in dieser Runde':'You are not in this round','Ungültiger Verdächtiger':'Invalid suspect','Nicht für dich selbst':'Not for yourself','gleich':'soon'};
+const EN_RE=[
+ [/^(\d+) bis (\d+) Spieler$/,(m,a,b)=>a+' to '+b+' players'],
+ [/^(\d+) Spieler$/,(m,a)=>a+(a==='1'?' player':' players')],
+ [/^Gerade: (\d+) offene[n]? Lobbys?, (\d+) laufende[n]? Runden?\.$/,(m,a,b)=>'Right now: '+a+(a==='1'?' open lobby, ':' open lobbies, ')+b+(b==='1'?' round running.':' rounds running.')],
+ [/^(\d+) von (\d+) bis (\d+) Spielern(, Start in)?$/,(m,a,b,c,d)=>a+' of '+b+' to '+c+' players'+(d?', starts in':'')],
+ [/^Die (\d+) Verdächtigen$/,(m,a)=>'The '+a+' suspects'],
+ [/^Einer von ihnen ist der Mörder\. Bei weniger als (\d+) Spielern bleiben nur Zusatzfiguren frei\.$/,(m,a)=>'One of them is the murderer. With fewer than '+a+' players only extra characters stay unassigned.'],
+ [/^(\d+) Zeugen und Gäste$/,(m,a)=>a+' witnesses and guests'],
+ [/^spielt (.+)$/,(m,a)=>'plays '+a],
+ [/^gespielt von (.+)$/,(m,a)=>'played by '+a],
+ [/^Figur für (.+)$/,(m,a)=>'Character for '+a],
+ [/^(.+) \((Verdächtig|Zeuge)\)(.*)$/,(m,a,b,c)=>a+' ('+(b==='Zeuge'?'Witness':'Suspect')+')'+c],
+ [/^Fremde können beitreten\. Start automatisch(, in| sobald jemand da ist)?(\.)?$/,(m,a,c)=>'Strangers can join. Starts automatically'+(a?(a===', in'?', in':' as soon as someone is there'):'')+(c?'.':'')],
+ [/^Freie Plätze bis (\d+) besetzen Computerfiguren mit dem Zusatz \(Bot\)\.$/,(m,n)=>'Open seats up to '+n+' are filled by computer characters marked (Bot).'],
+ [/^Wer ist dabei \((\d+) von (\d+) bis (\d+)\)$/,(m,a,b,c)=>'Who is in ('+a+' of '+b+' to '+c+')'],
+ [/^Noch (\d+) Spieler nötig$/,(m,a)=>a+' more players needed'],
+ [/^Mindestens (\d+) Spieler.*$/,(m,a)=>'At least '+a+' players needed'],
+ [/^Server nicht erreichbar \((\d+)\)$/,(m,a)=>'Server not reachable ('+a+')'],
+ [/^(Audio|Video|Foto|Zeitung|Ereignis)$/,(m,a)=>EN_UI[a]],
+ [/^Runde (\d+)$/,(m,a)=>'Round '+a],
+ [/^Runde (\d+) von (\d+), (.+?)(, noch)?$/,(m,a,b,c,d)=>'Round '+a+' of '+b+', '+c+(d?', time left ':'')],
+ [/^(Abstimmung), noch$/,(m,a)=>'Voting, time left'],
+ [/^(.+), noch$/,(m,a)=>a+', time left'],
+ [/^Assistent: (.+)$/,(m,a)=>'Assistant: '+a],
+ [/^Richtwert: (.+)$/,(m,a)=>'Guideline: '+a],
+ [/^Runde (\d+) starten: (.+)$/,(m,a,b)=>'Start round '+a+': '+b],
+ [/^Spieler: (\d+)\. Abgestimmt: (\d+)\.$/,(m,a,b)=>'Players: '+a+'. Voted: '+b+'.'],
+ [/^(.+): (\d+) Stimme\(n\)$/,(m,a,b)=>a+': '+b+' vote(s)'],
+ [/^(\d+) von (\d+) haben abgestimmt\.$/,(m,a,b)=>a+' of '+b+' have voted.'],
+ [/^Chat \((\d+)\)$/,(m,a)=>'Chat ('+a+')']
+];
+let DBX={},DBRE=null;
+function esc2(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+async function loadDBX(){
+  if(LANG!=='en')return;
+  const r=await rpc('alibi_i18n_all');
+  if(!r||r.error||typeof r!=='object')return;
+  DBX=r;
+  const ks=Object.keys(r).filter(k=>k.length>=6).sort((a,b)=>b.length-a.length);
+  try{DBRE=new RegExp('(?<![\\p{L}])(?:'+ks.map(esc2).join('|')+')(?![\\p{L}])','gu');}catch(e){DBRE=null;}
+  trNode(document.body);
+}
+function trs(t){
+  if(LANG!=='en'||!t)return t;
+  if(t.startsWith('· '))return '· '+trs(t.slice(2));
+  if(EN_CASES[t])return EN_CASES[t];if(EN_UI[t])return EN_UI[t];
+  if(DBX[t])return DBX[t];
+  for(const [re,f] of EN_RE){const m=t.match(re);if(m){const o=f(...m);if(o!=null)return o;}}
+  if(t.includes(' · ')){const p=t.split(' · ');const q=p.map(x=>{const y=trs(x);return y;});return q.join(' · ');}
+  if(DBRE){const o=t.replace(DBRE,k=>DBX[k]||k);if(o!==t)return o;}
+  return t;
+}
+function trNode(n){
+  if(n.nodeType===3){const v=n.nodeValue;if(!v.trim())return;const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);const o=trs(m[2]);if(o!==m[2])n.nodeValue=m[1]+o+m[3];return;}
+  if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName))return;
+  ['placeholder','aria-label','alt'].forEach(a=>{if(n.hasAttribute(a)){const v=n.getAttribute(a),o=trs(v);if(o!==v)n.setAttribute(a,o);}});
+  n.childNodes.forEach(trNode);
+}
+if(LANG==='en'){
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);m.addedNodes.forEach(trNode);})).observe(document.body,{childList:true,subtree:true,characterData:true});
+  trNode(document.body);
+  loadDBX();
+}
+
+window.addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
