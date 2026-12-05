@@ -147,6 +147,68 @@ img.pt,img.pb,img.ev,img.cv{border:2px solid var(--gold-d);box-shadow:0 5px 0 #0
 @media (prefers-reduced-motion:reduce){.stage>*,.stage .ft>*{opacity:1!important;clip-path:none!important}.bl{opacity:1!important}}
 .brand{white-space:nowrap}.top .r{gap:8px}.top .r a.small{font-size:.8rem;white-space:nowrap}
 .sp.play .sp-in{opacity:0;pointer-events:none;transition:opacity .9s}.cine{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.cine-skip{position:absolute;z-index:4;bottom:22px;left:50%;transform:translateX(-50%)}.sp.play{overflow:hidden}
+
+/* Flacher Stil: Schwarz, Dunkelrot, sparsam Gold */
+body{background:#0b0707}
+h1,h2,h3,.sp-title,.hl,.code{text-shadow:none!important}
+.top{border-bottom:1px solid var(--line);box-shadow:none}
+.brand b,.motto,.kick{color:var(--text)}.brand b{color:var(--accent)}.motto{color:var(--accent)}
+button,.btn{background:#1a0e0e;border:1px solid #3b1b1a;box-shadow:none;border-radius:10px;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:#241313;border-color:#5a2a28}button:active,.btn:active{transform:none;box-shadow:none}
+button.primary,.btn.primary{background:var(--accent);border:1px solid var(--accent);color:#fff;text-shadow:none;box-shadow:none}
+button.primary:hover,.btn.primary:hover{background:#c92d32}button.primary:active{box-shadow:none;transform:none}
+button.ghost{background:transparent;box-shadow:none}
+input,select{background:#100808;border:1px solid #3b1b1a;box-shadow:none;border-radius:10px}
+.tabs{border-bottom:1px solid var(--line)}.tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+.box,.box.ok,.box.warn,.banner,.assist{border:1px solid var(--line);border-radius:12px;background:#140b0b;box-shadow:none;padding:14px 16px}
+.box.ok{border-color:#3d5a45}.assist h3{color:var(--text)}
+.paper{background:#140b0b;border:1px solid var(--line);box-shadow:none;border-radius:10px}.paper h3{border-bottom:1px solid var(--line)}
+.event{border:1px dashed #5a2a28;background:#140b0b;border-radius:12px}.twist{border:1px solid var(--accent);background:#1c0c0d;box-shadow:none;border-radius:12px}
+.bar i{background:var(--accent)}.bar{background:#1f1010;box-shadow:none}
+.seg i{background:var(--accent);box-shadow:none}.seg i:nth-child(even){background:#6e1215}
+.vote{box-shadow:none}.vote.on{border-color:var(--accent);background:#2a1011}
+img.pt,img.pb,img.ev,img.cv{border:0;box-shadow:none;border-radius:10px}
+.chat{background:#100808;border:1px solid var(--line);box-shadow:none;border-radius:12px}.chat .me b{color:var(--accent)}
+.toast{background:var(--text);color:#111;box-shadow:none}
+.foot{border-top:1px solid var(--line)}
+.code{color:var(--text);font-size:3rem}
+.tag.core{color:var(--accent)}
+/* Fallkarten */
+.cases{display:grid;gap:14px}
+.card{position:relative;display:block;border-radius:14px;overflow:hidden;background:#140b0b;border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.card img,.card .ini{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,7,7,.95) 0%,rgba(11,7,7,0) 62%);pointer-events:none}
+.card .t{position:absolute;left:16px;right:16px;bottom:13px;z-index:2}
+.card b{font-family:var(--head);font-size:1.3rem;display:block;line-height:1.15}.card small{color:#c9b9a8;font-size:.82rem}
+.card:active{opacity:.9}
+@media (min-width:640px){.cases{grid-template-columns:1fr 1fr}}
+/* Initialen statt kaputter Bilder */
+.ini{display:flex;align-items:center;justify-content:center;background:#241010;color:#8a5a58;font-family:var(--head);font-weight:700}
+.ini.pt{width:72px;height:90px;float:left;margin:0 12px 6px 0;border-radius:10px;font-size:1.8rem}
+.ini.pb{width:132px;height:165px;float:left;margin:0 14px 8px 0;border-radius:10px;font-size:3rem}
+.ini.cv{width:100%;aspect-ratio:16/9;margin:0 0 16px;border-radius:10px;font-size:3rem}
+.av{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#2a1213;color:#e6d9c0;align-items:center;justify-content:center;font-weight:700;margin-right:10px;vertical-align:middle}
+/* Start */
+.stack{display:grid;gap:10px}
+.sub{display:flex;gap:18px;justify-content:center;margin:16px 0 0;font-size:.95rem}.sub a{color:#cdbfae}
+.hero-in{padding-bottom:26px}.hero{min-height:min(72vh,560px)}
+.hl{font-size:clamp(2.6rem,12vw,4.6rem)}
+/* Zeit */
+.tbar{height:6px;background:#1f1010;border-radius:3px;overflow:hidden;margin:8px 0 2px}.tbar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transition:width 1s linear}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+/* Figur und Geheimnis */
+.secret{border:1px solid var(--line);border-radius:12px;background:#140b0b;padding:16px;margin:14px 0}
+.secret .cover{text-align:center}.secret .cover p{margin:0 0 12px}
+.fact{padding:12px 0;border-top:1px solid var(--line)}.fact:first-of-type{border-top:0;padding-top:0}.fact h3{font-size:.8rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 4px;font-weight:400}.fact p{margin:0}
+/* Abstimmung */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vc{position:relative;padding:0;overflow:hidden;text-align:left;border-radius:12px;background:#140b0b;border:2px solid transparent}
+.vc img,.vc .ini{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;float:none;margin:0;border-radius:0}
+.vc span{display:block;padding:8px 10px 10px}.vc small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25}
+.vc.on{border-color:var(--accent);background:#2a1011}
+/* Auflösung */
+.rv{border:1px solid var(--line);border-radius:12px;background:#140b0b;padding:18px;margin:0 0 14px;animation:rise .6s both}
+.sp.short .sp-in{animation:none}
 </style>
 </head>
 <body>
@@ -198,7 +260,8 @@ async function rpc(name,args){
     if(!r.ok) return {error:'Server nicht erreichbar ('+r.status+')'}; return await r.json();}
   catch(e){return {error:'Keine Verbindung. Bitte Internet prüfen.'};}
 }
-const im=(c,k,cl)=>`<img class="${cl}" alt="" loading="lazy" src="img/${esc(c)}-${esc(k)}.jpg" onerror="this.remove()">`;
+const im=(c,k,cl)=>`<img class="${cl}" alt="" loading="lazy" data-k="${esc(k)}" data-c="${esc(c)}" src="img/${esc(c)}-${esc(k)}.jpg" onerror="imgFail(this)">`;
+function imgFail(i){const s=document.createElement('span');s.className='ini '+(i.className||'');const k=i.dataset.k||'',c=i.dataset.c||'';s.textContent=((k==='cover'||k==='spielleiter')?(k==='cover'?c:'S'):k).charAt(0).toUpperCase()||'?';i.replaceWith(s);}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400);}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopiert');}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Kopiert');}catch(_){toast('Kopieren nicht möglich');}a.remove();}}
 const base=()=>location.href.split('#')[0];
@@ -210,7 +273,8 @@ const saveName=n=>{try{localStorage.setItem('ali-name',n);}catch(e){}};
 const clearTimers=()=>{TIMERS.forEach(clearInterval);TIMERS=[];};
 const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
 function tickClock(){const now=Date.now()/1000+SKEW;document.querySelectorAll('[data-end]').forEach(e=>{const r=(+e.dataset.end)-now;e.textContent=r<=0?'gleich':fmt(r);});}
-setInterval(tickClock,1000);
+function tickBar(){const now=Date.now()/1000+SKEW;document.querySelectorAll('[data-bar]').forEach(e=>{const r=(+e.dataset.bar)-now;e.style.width=Math.max(0,Math.min(100,r/(+e.dataset.tot)*100))+'%';});}
+setInterval(()=>{tickClock();tickBar();},1000);
 
 /* ===== Musik: wird im Browser erzeugt, keine Datei, keine Rechte Dritter ===== */
 const Music=(()=>{
@@ -406,17 +470,12 @@ const Cine=(()=>{
 
 function showSplash(){
   if(document.getElementById('splash'))return;
-  const d=document.createElement('div');d.className='sp grain';d.id='splash';d.setAttribute('role','dialog');d.setAttribute('aria-label','Willkommen');
-  const letters=[...NAME].map((c,i)=>'<span class="'+(i>=NAME.length-2?'a':'')+'" style="--i:'+i+'">'+(c===' '?'&nbsp;':esc(c))+'</span>').join('');
-  d.innerHTML='<div class="stage" aria-hidden="true"><img class="cu" alt="" src="img/intro-curtain.webp"><div class="bl"><img class="b1" alt="" src="img/intro-blood.webp"><img class="b2" alt="" src="img/intro-blood2.webp"></div><div class="ft"><img class="f1" alt="" src="img/intro-foot1.webp"><img class="f2" alt="" src="img/intro-foot2.webp"><img class="f3" alt="" src="img/intro-foot3.webp"></div></div><div class="sp-in"><p class="sp-kick">Murder Mystery für 5 bis 20 Spieler</p><h1 class="sp-title" aria-label="'+esc(NAME)+'">'+letters+'</h1><div class="sp-rule"></div><p class="rot" id="sprot"></p><button class="primary big sp-btn" id="enter">Eintreten</button><p class="small muted sp-note">Mit Ton. Oben rechts lässt er sich abstellen.</p><div class="row sp-note" style="justify-content:center;margin-top:10px"><button class="ghost small'+(LANG==='de'?' primary':'')+'" data-l="de" style="flex:0 0 auto">Deutsch</button><button class="ghost small'+(LANG==='en'?' primary':'')+'" data-l="en" style="flex:0 0 auto">English</button></div></div>';
+  const d=document.createElement('div');d.className='sp';d.id='splash';d.setAttribute('role','dialog');d.setAttribute('aria-label','Willkommen');
+  d.innerHTML='<div class="sp-in"><h1 class="sp-title" aria-label="'+esc(NAME)+'">'+esc(NAME.slice(0,-2))+'<span class="a" style="opacity:1;animation:none;display:inline;color:var(--accent)">'+esc(NAME.slice(-2))+'</span></h1><p class="sp-kick" style="margin-top:14px;animation:none">Murder Mystery</p><button class="small ghost" id="enter" style="margin-top:18px">Überspringen</button></div>';
   document.body.appendChild(d);
-  rotator(document.getElementById('sprot'));
-  const go=()=>{try{sessionStorage.setItem('ali-in','1');}catch(e){}
-    if(Music.wanted()){Music.start();setTimeout(()=>Music.swell(),300);}
-    const fin=()=>{d.classList.add('out');setTimeout(()=>d.remove(),1100);};
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return;}
-    d.classList.add('play');Cine.play(d,fin);};
-  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));document.getElementById('enter').onclick=go;document.getElementById('enter').focus({preventScroll:true});
+  let done=false;
+  const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('ali-in','1');}catch(e){}d.classList.add('out');setTimeout(()=>d.remove(),600);};
+  d.onclick=go;setTimeout(go,2200);
 }
 function view(html,keep){
   const ci=document.getElementById('chatin');const kp=ci?{v:ci.value,f:document.activeElement===ci}:null;const y=window.scrollY;
@@ -437,21 +496,19 @@ async function viewHome(){
   <p class="kick">Murder Mystery, 5 bis 20 Spieler, ohne Login</p>
   <h1 class="hl">Einer von euch<br>war es.</h1>
   <p class="rot" id="rot2"></p>
-  <div class="cta"><a class="btn primary big" href="#/live">Jetzt mit Fremden spielen</a><a class="btn" href="#/neu">Mit Freunden spielen</a></div>
-  <p class="small muted" style="margin:14px 0 0"><span id="live"></span><a href="#/demo">Demo allein ausprobieren</a></p></div></section>
-  <div class="sec"><h2>So läuft ein Abend</h2>
-  <div class="seg"><i style="flex:4"></i><i style="flex:5"></i><i style="flex:6"></i><i style="flex:5"></i><i style="flex:2.5"></i></div>
-  <div class="segl"><span style="flex:4">Tatnacht</span><span style="flex:5">Alibis</span><span style="flex:6">Beobachtungen</span><span style="flex:5">Twist</span><span style="flex:2.5">Votum</span></div>
-  <p class="small muted" style="margin-top:8px">Mit Fremden etwa 25 Minuten, die Runden laufen automatisch. Mit Freunden so lange ihr wollt.</p></div>
-  <div class="sec"><h2>Die Fälle</h2><div id="cases" class="tiles"><p class="muted">Lade Fälle ...</p></div></div>`);
+  <div class="stack"><a class="btn primary big" href="#/live">Schnell beitreten</a><a class="btn big" href="#/neu">Mit Freunden spielen</a></div>
+  <div class="sub"><a href="#/beitreten">Code eingeben</a><a href="#/demo">Demo allein</a></div>
+  <p class="small muted" style="margin:14px 0 0;text-align:center" id="live"></p></div></section>
+  <div class="sec"><h2>Die Fälle</h2><p class="small muted" style="margin:-6px 0 14px">Ein Abend dauert etwa 25 Minuten mit Fremden, mit Freunden so lange ihr wollt.</p><div id="cases" class="cases"><p class="muted">Lade Fälle ...</p></div></div>`);
   loadCovers().then(u=>slides(document.getElementById('hs'),u));rotator(document.getElementById('rot2'));
   rpc('alibi_public_rooms').then(r=>{const el=document.getElementById('live');if(!el)return;
     if(!r||r.error||!Array.isArray(r.rooms)){el.remove();return;}
-    const o=r.rooms.length,l=r.running||0;el.innerHTML=(o||l)?'Gerade: '+o+(o===1?' offene Lobby, ':' offene Lobbys, ')+l+(l===1?' laufende Runde. ':' laufende Runden. '):'Gerade ist niemand wartend. Starte eine Lobby, andere stoßen dazu. ';});
-  const c=await rpc('alibi_list_cases'); const el=document.getElementById('cases'); if(!el) return;
+    const o=r.rooms.length,l=r.running||0;el.textContent=(o||l)?'Gerade: '+o+(o===1?' offene Lobby, ':' offene Lobbys, ')+l+(l===1?' laufende Runde':' laufende Runden'):'Gerade wartet niemand. Starte eine Lobby, andere stoßen dazu.';});
   const OFF=[{id:'vorhang',title:'Letzter Vorhang',min:5,max:20},{id:'yacht',title:'Todesfall an Bord',min:5,max:8},{id:'dorffest',title:'Der letzte Schuss',min:5,max:16},{id:'hochzeit',title:'Bis dass der Tod uns scheidet',min:5,max:20},{id:'skihuette',title:'Eingeschneit',min:5,max:8},{id:'startup',title:'Der Exit',min:5,max:12},{id:'dinner',title:'Das letzte Menü',min:5,max:10},{id:'klassentreffen',title:'Abi vergessen, Mord nicht',min:5,max:15}];
-  if(c.error||!Array.isArray(c)){el.innerHTML='<p class="muted small" style="margin:0 0 10px;grid-column:1/-1">Offline-Ansicht. Zum Spielen die Seite im Browser öffnen, nicht in der Dateivorschau.</p>'+OFF.map(x=>`<div class="tile">${im(x.id,'cover','')}<div><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler</small></div></div>`).join('');return;}
-  el.innerHTML=c.map(x=>`<a class="tile" href="#/fall/${esc(x.id)}">${im(x.id,'cover','')}<div><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler</small></div></a>`).join('');
+  const c=await rpc('alibi_list_cases'); const el=document.getElementById('cases'); if(!el) return;
+  const card=(x,off)=>`<${off?'div':'a'} class="card" ${off?'':'href="#/fall/'+esc(x.id)+'"'}>${im(x.id,'cover','')}<div class="t"><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler${x.motto?' · '+esc(x.motto):''}</small></div></${off?'div':'a'}>`;
+  if(c.error||!Array.isArray(c)){el.innerHTML='<div class="box" style="grid-column:1/-1"><p style="margin:0 0 10px">Die Fälle konnten nicht geladen werden. Prüfe deine Verbindung.</p><button class="primary" id="retry">Nochmal versuchen</button></div>'+OFF.map(x=>card(x,true)).join('');const rb=document.getElementById('retry');if(rb)rb.onclick=()=>route();return;}
+  el.innerHTML=c.map(x=>card(x,false)).join('');
 }
 async function viewLive(){
   view(`<h2>Jetzt mit Fremden spielen</h2><p class="muted">Du kommst in eine offene Lobby. Sobald genug Leute da sind, startet die Runde von selbst.</p>
@@ -469,7 +526,7 @@ async function viewLive(){
     if(!r||r.error||!Array.isArray(r.rooms)){el.innerHTML='<p class="muted">'+esc((r&&r.error)||'Nicht erreichbar')+'</p>';return;}
     if(!r.rooms.length){el.innerHTML='<p class="muted">Gerade wartet niemand. Drück oben auf Schnell beitreten und eröffne die erste Lobby.</p>';return;}
     const now=Date.now()/1000+SKEW;
-    el.innerHTML=r.rooms.map(x=>`<div><strong>${esc(x.case)}</strong><div class="small muted">${x.n} von ${x.min} bis ${x.max} Spielern${x.left!=null?', Start in <span class="mono" data-end="'+Math.round(now+x.left)+'"></span>':''}</div><div style="margin-top:6px"><button class="small" data-j="${esc(x.code)}">Beitreten</button></div></div>`).join('');
+    el.innerHTML=r.rooms.map(x=>`<div><strong>${esc(x.case)}</strong><div class="small muted">${x.n} von ${x.min} bis ${x.max} Spielern${x.left!=null?', Start in <span class="mono" data-end="'+Math.round(now+x.left)+'"></span>':', wartet auf Mitspieler'}</div><div style="margin-top:6px"><button class="small" data-j="${esc(x.code)}">Beitreten</button></div></div>`).join('');
     tickClock();
     el.querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{const n=nm();if(!n)return;const r2=await rpc('alibi_join',{p_code:b.dataset.j,p_name:n,p_token:TOKEN});if(r2.error)return toast(r2.error);location.hash='#/r/'+r2.code;});};
   await load();poll=setInterval(load,5000);
@@ -481,7 +538,7 @@ async function viewCase(id){
   const card=r=>`<div>${im(id,r.key,'pt')}<strong>${esc(r.name)}</strong> <span class="muted">${esc(r.job)}</span><div class="small muted">${esc(r.bio)}</div></div>`;
   view(`${im(id,'cover','cv')}<div class="motto">${esc(c.motto)}</div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.setting)} · ${c.min} bis ${c.max} Spieler</p>
   <p>${esc(c.intro)}</p>
-  ${GM[id]?'<p class="small muted" style="margin:12px 0">Spielleitung: <strong>'+esc(GM[id].n)+'</strong>, '+esc(GM[id].j)+'</p>':''}<button class="primary big" id="mk">Runde mit diesem Fall erstellen</button>
+  ${GM[id]?'<p class="small muted" style="margin:12px 0">Spielleitung: <strong>'+esc(GM[id].n)+'</strong>, '+esc(GM[id].j)+'</p>':''}<button class="primary big" id="mk">Mit diesem Fall starten</button>
   <div class="sec"><h2>Die ${core.length} Verdächtigen</h2><p class="small muted">Einer von ihnen ist der Mörder. Bei weniger als ${c.max} Spielern bleiben nur Zusatzfiguren frei.</p><div class="list">${core.map(card).join('')}</div></div>
   <div class="sec"><h2>${ext.length} Zeugen und Gäste</h2><div class="list">${ext.map(card).join('')}</div></div>`);
   document.getElementById('mk').onclick=()=>createRoom(id);
@@ -494,8 +551,7 @@ async function createRoom(id,demo){
 async function viewNew(){
   view('<h2>Fall wählen</h2><p class="muted">Lade ...</p>'); const c=await rpc('alibi_list_cases');
   if(!Array.isArray(c)) return view('<h2>Fall wählen</h2><p class="muted">'+esc(c.error||'Fehler')+'</p>');
-  view(`<h2>Welchen Fall spielt ihr?</h2><div class="list">${c.map(x=>`<div>${im(x.id,'cover','cv')}<div class="motto">${esc(x.motto)}</div><h3 style="margin:.1em 0">${esc(x.title)}</h3><p class="muted small">${esc(x.setting)}</p><div class="row"><a class="btn small" href="#/fall/${esc(x.id)}">Vorschau</a><button class="small primary" data-c="${esc(x.id)}">Runde erstellen</button></div></div>`).join('')}</div>`);
-  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>createRoom(b.dataset.c));
+  view(`<h2>Welchen Fall spielt ihr?</h2><div class="cases">${c.map(x=>`<a class="card" href="#/fall/${esc(x.id)}">${im(x.id,'cover','')}<div class="t"><b>${esc(x.title)}</b><small>${esc(x.motto)}</small></div></a>`).join('')}</div>`);
 }
 function viewJoin(code){
   view(`<h2>Einer Runde beitreten</h2><label for="cd">Code</label><input id="cd" class="mono" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(code||'')}" placeholder="z. B. K7Q2M" style="text-transform:uppercase;letter-spacing:.2em">
@@ -509,7 +565,7 @@ let tab='me', curTick=null;
 async function viewRoom(code){
   stopPoll(); view('<p class="muted">Verbinde ...</p>');
   const tick=async()=>{const s=await rpc('alibi_state',{p_code:code,p_token:TOKEN});
-    if(s.error){stopPoll();return view(`<h2>${esc(s.error)}</h2><a class="btn" href="#/beitreten">Anderen Code eingeben</a>`);}
+    if(s.error){stopPoll();const net=/Server|Verbindung/.test(s.error);return view(`<h2>${esc(s.error)}</h2><div class="stack">${net?'<button class="primary" id="retry">Nochmal versuchen</button>':''}<a class="btn" href="#/beitreten">Anderen Code eingeben</a></div>`),(document.getElementById('retry')||{}).onclick=()=>viewRoom(code);}
     if(s.now!=null){SKEW=s.now-Date.now()/1000;delete s.now;}
     const j=JSON.stringify(s); if(j===lastJson) return; lastJson=j; renderRoom(s); addLeave(s);};
   if(CHAT.code!==code)CHAT={code:code,msgs:[],last:0,seen:0,busy:false};
@@ -553,12 +609,12 @@ function renderLobby(s,head){
   const mine=me?`<div class="sec"><h3>Deine Figur</h3>${im(c.id,me.key||me.role_key,'pb')}<p class="status" style="margin:0">${esc(me.role)}</p><p class="muted" style="margin:0">${esc(me.job)} · ${me.core?'<span class="tag core">Verdächtig</span>':'<span class="tag">Zeuge</span>'}</p><p>${esc(me.bio)}</p><p class="small muted">Geheimnisse, Alibi und Auftrag bekommst du, sobald der Spielleiter die Runde startet.</p></div>`:'';
   const roster=s.players.map(p=>{
     const sel=host?`<select data-a="${esc(p.id)}" aria-label="Figur für ${esc(p.name)}">${s.cast.map(x=>`<option value="${esc(x.key)}" ${x.key===p.role_key?'selected':''}>${esc(x.name)} (${x.core?'Verdächtig':'Zeuge'})${x.taken_by&&x.key!==p.role_key?' ↔ '+esc(x.taken_by):''}</option>`).join('')}</select>`:'';
-    return `<div><strong>${esc(p.name)}</strong> <span class="muted">spielt ${esc(p.role)}</span>${sel?`<div style="margin-top:6px">${sel}</div>`:''}</div>`;}).join('');
-  const pubInfo=s.public?`<div class="banner"><strong>Öffentliche Runde</strong><br><span class="small muted">Fremde können beitreten. Start automatisch${s.lobby_ends?', in <span class="mono" data-end="'+s.lobby_ends+'"></span>':' sobald jemand da ist'}.</span><br><span class="small muted">Freie Plätze bis ${c.min} besetzen Computerfiguren mit dem Zusatz (Bot).</span></div>`:'';
-  view(`${head}${pubInfo}
-  <div class="box"><p class="small muted" style="margin:0">Code zum Beitreten</p><div class="code">${esc(s.code)}</div>
+    return `<div><span class="av">${esc((p.name||'?').charAt(0).toUpperCase())}</span><strong>${esc(p.name)}</strong> <span class="muted">spielt ${esc(p.role)}</span>${sel?`<div style="margin-top:6px">${sel}</div>`:''}</div>`;}).join('');
+  const pubInfo=s.public?`<div class="banner" style="text-align:center"><p class="small muted" style="margin:0">Start in</p><div class="code" style="font-size:2.4rem;margin:0">${s.lobby_ends?'<span class="mono" data-end="'+s.lobby_ends+'"></span>':'...'}</div><p class="small muted" style="margin:6px 0 0">Freie Plätze bis ${c.min} besetzen Computerfiguren (Bot).</p></div>`:'';
+  view(`${head}
+  <div class="box" style="text-align:center"><p class="small muted" style="margin:0">Code zum Beitreten</p><div class="code" style="font-size:3.6rem;letter-spacing:.12em">${esc(s.code)}</div>
     <div class="row" style="margin-top:8px"><button class="small" id="cc">Code kopieren</button><button class="small" id="cl">Link kopieren</button><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(LANG==='en'?NAME+', murder mystery night: '+trs(c.title)+'. Join the round, code '+s.code+': '+link:NAME+', Krimi-Abend: '+c.title+'. Tritt der Runde bei, Code '+s.code+': '+link)}">WhatsApp</a></div></div>
-  ${joinForm}${mine}
+  ${pubInfo}${joinForm}${mine}
   <div class="sec"><h3>Wer ist dabei (${n} von ${c.min} bis ${c.max})</h3>${n?'<div class="list">'+roster+'</div>':'<p class="muted">Noch niemand. Teile den Code.</p>'}
     ${host?'<p class="small muted" style="margin-top:10px">Du kannst die Figuren hier schon tauschen. Wählst du eine Figur, die jemand anderes hat, tauschen beide.</p>':''}</div>
   ${host&&GM[c.id]?'<div class="box"><p class="small muted" style="margin:0">Spielleitung</p><strong>'+esc(GM[c.id].n)+'</strong> <span class="muted small">'+esc(GM[c.id].j)+'</span><p class="small muted" style="margin:4px 0 0">Du führst durch den Abend. Die Spielleitung ist keine Verdächtige und kann nicht der Täter sein.</p></div>':""}${host?`<div class="sec"><button class="primary big" id="start" ${ok?'':'disabled'}>${ok?'Runde starten':'Noch '+(c.min-n)+' Spieler nötig'}</button>
@@ -572,26 +628,31 @@ function renderLobby(s,head){
   const bt=document.getElementById('bots'); if(bt) bt.onclick=()=>act('alibi_add_bots',{p_code:s.code,p_token:TOKEN,p_n:5});
   const pt=document.getElementById('pubtog'); if(pt) pt.onclick=()=>act('alibi_set_public',{p_code:s.code,p_token:TOKEN,p_public:!s.public});
 }
+let REVEALED=false,REVSTEP=1;
 function myCard(s){
   const me=s.me, sec=me.secret||{}, r1=sec.r1||{};
   let h=`${im(s.case.id,me.key||me.role_key,'pb')}<p class="muted small" style="margin:0">Du spielst</p><h2 style="margin-bottom:.1em">${esc(me.role)}</h2><p class="muted">${esc(me.job)}</p><p>${esc(me.bio)}</p><hr class="rule" style="clear:both">`;
-  h+= me.murderer?`<p class="status bad">Du bist der Mörder.</p><p>${esc(r1.deed||'')}</p>`:`<p class="status">Du bist unschuldig.</p><p class="muted">Hilf, den Täter zu finden.</p>`;
-  if(r1.alibi) h+=`<h3>Dein Alibi</h3><p>${esc(r1.alibi)}</p><h3>Dein Verhältnis zum Opfer</h3><p>${esc(r1.relation)}</p><h3>Dein Geheimnis</h3><p>${esc(r1.secret)}</p><div class="box warn"><strong>${esc(r1.goal||'')}</strong></div>`;
+  if(!r1.alibi) return h+'<p class="muted">Dein Geheimnis kommt, sobald die Runde startet.</p>';
+  const inner=(me.murderer?`<div class="fact"><h3>Du bist der Mörder</h3><p>${esc(r1.deed||'')}</p></div>`:`<div class="fact"><h3>Deine Rolle</h3><p>Du bist unschuldig. Hilf, den Täter zu finden.</p></div>`)
+   +`<div class="fact"><h3>Dein Alibi</h3><p>${esc(r1.alibi)}</p></div><div class="fact"><h3>Verhältnis zum Opfer</h3><p>${esc(r1.relation)}</p></div><div class="fact"><h3>Dein Geheimnis</h3><p>${esc(r1.secret)}</p></div><div class="fact"><h3>Dein Auftrag</h3><p><strong>${esc(r1.goal||'')}</strong></p></div>`;
+  h+=REVEALED?`<div class="secret">${inner}<button class="small ghost" id="hide" style="margin-top:10px">Verdecken</button></div>`
+    :`<div class="secret"><div class="cover"><p>Nur für dich. Schau, dass niemand mitliest.</p><button class="primary" id="show">Aufdecken</button></div></div>`;
   if(s.round>=2&&sec.r2) h+=`<h3>Deine Beobachtungen</h3>`+sec.r2.map(x=>`<div class="box"><strong>${esc(x.t)}</strong><br>${esc(x.x)}</div>`).join('');
-  if(s.round>=3&&sec.r3) h+=`<h3>Dein Beitrag in Runde 3</h3>`+sec.r3.map(x=>`<div class="box ${/Twist/.test(x.t)?'':''}"><strong>${esc(x.t)}</strong><br>${esc(x.x)}</div>`).join('');
-  if(s.round<3) h+=`<p class="small muted">Weitere Hinweise schalten sich frei, wenn der Spielleiter die nächste Runde startet.</p>`;
+  if(s.round>=3&&sec.r3) h+=`<h3>Dein Beitrag in Runde 3</h3>`+sec.r3.map(x=>`<div class="box"><strong>${esc(x.t)}</strong><br>${esc(x.x)}</div>`).join('');
+  if(s.round<3) h+=`<p class="small muted">Weitere Hinweise folgen mit der nächsten Runde.</p>`;
   return h;
 }
+let SEENR=99;
 function evItem(e){
   const cls=/PLOT-TWIST/.test(e.title)?'twist':e.kind==='event'?'event':e.kind==='newspaper'?'paper':'';
   const k={audio:'Audio',video:'Video',photo:'Foto',newspaper:'Zeitung',event:'Ereignis'}[e.kind]||e.kind;
   let media='';
-  if(e.kind==='audio'&&e.media) media=`<audio controls src="${esc(e.media)}"></audio>`;
+  if(e.kind==='audio'&&e.media) media=`<audio controls preload="none" style="width:100%;height:54px;margin:8px 0" src="${esc(e.media)}"></audio>`;
   else if(e.kind==='video'&&e.media) media=`<video controls playsinline src="${esc(e.media)}"></video>`;
   else if(e.kind==='photo') media=e.media?`<img class="ev" alt="${esc(e.title)}" src="${esc(e.media)}" onerror="this.outerHTML='<div class=&quot;ph&quot;>Bild folgt</div>'">`:`<div class="ph">Bild folgt</div>`;
-  return `<div class="${cls}" style="margin:0 0 16px"><span class="tag">${k} · Runde ${e.round}</span><h3>${esc(e.title)}</h3>${media}<p style="margin:0">${esc(e.body)}</p></div>`;
+  return `<div class="${cls}" style="margin:0 0 20px"><span class="tag">${k} · Runde ${e.round}</span>${e.round>=SEENR?'<i class="dot" title="neu"></i>':''}<h3>${esc(e.title)}</h3>${media}<p style="margin:0">${esc(e.body)}</p></div>`;
 }
-function proof(s){const ev=(s.evidence||[]).slice().reverse();return ev.length?ev.map(evItem).join(''):'<p class="muted">Noch keine Beweise.</p>';}
+function proof(s){SEENR=s.round;const ev=(s.evidence||[]).slice().reverse();return ev.length?ev.map(evItem).join(''):'<p class="muted">Noch keine Beweise.</p>';}
 function cast(s){
   const byKey={}; s.players.forEach(p=>byKey[p.role_key]=p);
   return `<p class="small muted">Alle Figuren am Tisch. Die Verdächtigen sind markiert.</p><div class="list">${s.cast.map(x=>`<div>${im(s.case.id,x.key,'pt')}<strong>${esc(x.name)}</strong> <span class="tag ${x.core?'core':''}">${x.core?'Verdächtig':'Zeuge'}</span><div class="small">${byKey[x.key]?'gespielt von '+esc(byKey[x.key].name):'<span class="muted">nicht besetzt</span>'}</div><div class="muted small">${esc(x.job)}. ${esc(x.bio)}</div></div>`).join('')}</div>`;
@@ -603,7 +664,7 @@ function pubBanner(s){
   if(s.phase==='play'){lab='Runde '+(r+1)+' von 4, '+ROUNDS[r];t=r===0?g.o:(r===3?GUIDE[3][1]+' '+(g.v||''):GUIDE[r][1]);}
   else if(s.phase==='vote'){lab='Abstimmung';t=g.v||'Wer war es?';}
   else return '';
-  return `<div class="banner"><span class="tag">${esc(lab)}, noch <span data-end="${s.phase_ends}"></span></span><p class="small" style="margin:6px 0 0"><strong>${esc(g.n||'Spielleitung')}:</strong> ${esc(t||'')}</p></div>`;
+  const tot=s.phase==='vote'?180:[300,360,360,300][r]||300;return `<div class="banner"><div class="tbar"><i data-bar="${s.phase_ends}" data-tot="${tot}"></i></div><span class="tag">${esc(lab)}, noch <span data-end="${s.phase_ends}"></span></span><p class="small" style="margin:6px 0 0"><strong>${esc(g.n||'Spielleitung')}:</strong> ${esc(t||'')}</p></div>`;
 }
 const chatBox=tall=>`<div class="chat" id="chatlist" ${tall?'':'style="height:190px;min-height:0"'}></div><div class="row" style="flex-wrap:nowrap"><input id="chatin" maxlength="200" autocomplete="off" placeholder="Nachricht an die Runde"><button class="primary" id="chatsend" style="flex:0 0 auto">Senden</button></div><p class="small muted" style="margin:8px 0 0">Alle in der Runde lesen mit. <a href="mailto:nadinokil.contact@gmail.com?subject=${encodeURIComponent(NAME+' melden, Raum '+(CHAT.code||''))}">Problem melden</a></p>`;
 function paintChat(force){
@@ -644,20 +705,25 @@ function voteView(s){
     const tally=s.tally||{}, total=Object.values(tally).reduce((a,b)=>a+b,0)||0;
     const top=Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0];
     const mk=s.murderer_key, mname=(s.cast.find(x=>x.key===mk)||{}).name, win=top===mk;
-    return `<div class="box ${win?'ok':''}"><strong>${win?'Die Runde hat den Mörder gefunden.':'Der Mörder ist entkommen.'}</strong></div>
-      <h2>${esc((s.solution||{}).headline||mname||'')}</h2><p>${esc((s.solution||{}).text||'')}</p>
-      <h3>Die Hinweise</h3>${((s.solution||{}).clues||[]).map(x=>`<div class="box"><p style="margin:0">${esc(x)}</p></div>`).join('')}
-      <h3>So wurde abgestimmt</h3>${core.map(x=>`<div class="small">${esc(x.name)}: ${tally[x.key]||0} Stimme(n)<div class="bar"><i style="width:${total?Math.round((tally[x.key]||0)/total*100):0}%"></i></div></div>`).join('')}<div class="row" style="margin-top:18px"><a class="btn primary" href="#/live">Neue Runde mit Fremden</a><a class="btn" href="#/">Zur Startseite</a></div>`;
+    const st=Math.min(REVSTEP,4);
+    const steps=[
+     `<div class="rv ${win?'ok':''}"><h3>Ergebnis</h3><p style="margin:0"><strong>${win?'Die Runde hat den Mörder gefunden.':'Der Mörder ist entkommen.'}</strong></p>${core.map(x=>`<div class="small" style="margin-top:8px">${esc(x.name)}: ${tally[x.key]||0}<div class="bar"><i style="width:${total?Math.round((tally[x.key]||0)/total*100):0}%"></i></div></div>`).join('')}</div>`,
+     `<div class="rv"><h3>Der Täter</h3>${im(s.case.id,mk,'pb')}<h2 style="margin:0">${esc(mname||'')}</h2><p>${esc((s.solution||{}).headline||'')}</p><p style="margin:0">${esc((s.solution||{}).text||'')}</p><div style="clear:both"></div></div>`,
+     `<div class="rv"><h3>Die Hinweise</h3>${((s.solution||{}).clues||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`,
+     `<div class="rv"><h3>Danach</h3><div class="stack"><a class="btn primary big" href="#/live">Neue Runde mit Fremden</a><a class="btn" href="#/">Zur Startseite</a></div></div>`];
+    return steps.slice(0,st).join('')+(st<steps.length?`<button class="primary big" id="nextrv" style="width:100%">Weiter</button>`:'');
   }
   const mine=me.vote;
-  let h=`<h2>Wer war es?</h2><p class="muted">Stimme für einen der Verdächtigen ab. Du kannst deine Wahl ändern, bis der Spielleiter auflöst.</p>`;
-  h+=core.filter(x=>x.key!==me.role_key).map(x=>`<button class="vote ${mine===x.key?'on':''}" data-v="${esc(x.key)}"><strong>${esc(x.name)}</strong><br><span class="small muted">${esc(x.job)}</span></button>`).join('');
-  h+=`<p class="small muted">${s.voted} von ${s.players.length} haben abgestimmt.</p>`;
+  let h=`<h2>Wer war es?</h2><p class="muted">Tippe auf einen Verdächtigen. Abstimmen kannst du, bis aufgelöst wird.</p>`;
+  h+='<div class="vgrid">'+core.filter(x=>x.key!==me.role_key).map(x=>`<button class="vc ${mine===x.key?'on':''}" data-v="${esc(x.key)}">${im(s.case.id,x.key,'')}<span><strong>${esc(x.name)}</strong><small>${esc(x.job)}</small></span></button>`).join('')+'</div>';
+  h+=`<p class="small muted" style="margin-top:12px">${mine?'Deine Stimme steht. Du kannst sie noch ändern. ':''}${s.voted} von ${s.players.length} haben abgestimmt.</p>`;
   if(s.is_host) h+=`<button class="primary big" id="reveal" style="margin-top:14px">Auflösung zeigen</button>`;
   return h;
 }
 function bindRoom(s){
   const code=s.code,t=TOKEN;
+  const nr=document.getElementById('nextrv');if(nr)nr.onclick=()=>{REVSTEP++;lastJson='';renderRoom(s);};
+  const sh=document.getElementById('show'),hd=document.getElementById('hide');if(sh)sh.onclick=()=>{REVEALED=true;lastJson='';renderRoom(s);};if(hd)hd.onclick=()=>{REVEALED=false;lastJson='';renderRoom(s);};
   const set=(p,r)=>act('alibi_host_set',{p_code:code,p_token:t,p_phase:p,p_round:r});
   const n=document.getElementById('next'); if(n) n.onclick=()=>set('play',s.round+1);
   const p=document.getElementById('prev'); if(p) p.onclick=()=>set('play',s.round-1);
