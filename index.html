@@ -507,8 +507,8 @@ async function viewHome(){
     const o=r.rooms.length,l=r.running||0;el.textContent=(o||l)?'Gerade: '+o+(o===1?' offene Lobby, ':' offene Lobbys, ')+l+(l===1?' laufende Runde':' laufende Runden'):'Gerade wartet niemand. Starte eine Lobby, andere stoßen dazu.';});
   const OFF=[{id:'vorhang',title:'Letzter Vorhang',min:5,max:20},{id:'yacht',title:'Todesfall an Bord',min:5,max:8},{id:'dorffest',title:'Der letzte Schuss',min:5,max:16},{id:'hochzeit',title:'Bis dass der Tod uns scheidet',min:5,max:20},{id:'skihuette',title:'Eingeschneit',min:5,max:8},{id:'startup',title:'Der Exit',min:5,max:12},{id:'dinner',title:'Das letzte Menü',min:5,max:10},{id:'klassentreffen',title:'Abi vergessen, Mord nicht',min:5,max:15}];
   const c=await rpc('alibi_list_cases'); const el=document.getElementById('cases'); if(!el) return;
-  const card=(x,off)=>`<${off?'div':'a'} class="card" ${off?'':'href="#/fall/'+esc(x.id)+'"'}>${im(x.id,'cover','')}<div class="t"><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler${x.motto?' · '+esc(x.motto):''}</small></div></${off?'div':'a'}>`;
-  if(c.error||!Array.isArray(c)){el.innerHTML='<div class="box" style="grid-column:1/-1"><p style="margin:0 0 10px">Die Fälle konnten nicht geladen werden. Prüfe deine Verbindung.</p><button class="primary" id="retry">Nochmal versuchen</button></div>'+OFF.map(x=>card(x,true)).join('');const rb=document.getElementById('retry');if(rb)rb.onclick=()=>route();return;}
+  const card=(x,off)=>`<a class="card" href="#/fall/${esc(x.id)}">${im(x.id,'cover','')}<div class="t"><b>${esc(x.title)}</b><small>${x.min} bis ${x.max} Spieler${x.motto?' · '+esc(x.motto):''}</small></div></a>`;
+  if(c.error||!Array.isArray(c)){el.innerHTML='<div class="box" style="grid-column:1/-1"><p style="margin:0 0 10px">Die Fälle konnten nicht geladen werden. Prüfe deine Verbindung.</p><button class="primary" id="retry">Nochmal versuchen</button></div>'+OFF.map(x=>card(x,true)).join('');const rb=document.getElementById('retry');if(rb)rb.onclick=()=>route();if((window.__cr=(window.__cr||0)+1)<4)setTimeout(()=>{if(document.getElementById('retry'))route();},2500);return;}
   el.innerHTML=c.map(x=>card(x,false)).join('');
 }
 async function viewLive(){
@@ -534,7 +534,7 @@ async function viewLive(){
 }
 async function viewCase(id){
   view('<p class="muted">Lade ...</p>'); const d=await rpc('alibi_case_preview',{p_case:id});
-  if(!d||d.error||!d.case){return view('<h2>Fall nicht gefunden</h2><a class="btn" href="#/">Zurück</a>');}
+  if(!d||d.error||!d.case){return view('<h2>'+(d&&d.error?'Keine Verbindung':'Fall nicht gefunden')+'</h2><p class="muted">'+(d&&d.error?'Der Fall konnte nicht geladen werden. Öffne die App im Browser (Safari oder Chrome), nicht in der Dateivorschau.':'Dieser Fall existiert nicht.')+'</p><button class="primary" id="rt">Nochmal versuchen</button> <a class="btn" href="#/">Zurück</a>'),document.getElementById('rt').onclick=()=>route();}
   const c=d.case,core=d.roles.filter(r=>r.core),ext=d.roles.filter(r=>!r.core);
   const card=r=>`<div>${im(id,r.key,'pt')}<strong>${esc(r.name)}</strong> <span class="muted">${esc(r.job)}</span><div class="small muted">${esc(r.bio)}</div></div>`;
   view(`${im(id,'cover','cv')}<div class="motto">${esc(c.motto)}</div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.setting)} · ${c.min} bis ${c.max} Spieler</p>
