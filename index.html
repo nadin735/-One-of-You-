@@ -181,6 +181,7 @@ img.pt,img.pb,img.ev,img.cv{border:0;box-shadow:none;border-radius:10px}
 .card .t{position:absolute;left:16px;right:16px;bottom:13px;z-index:2}
 .card b{font-family:var(--head);font-size:1.3rem;display:block;line-height:1.15}.card small{color:#c9b9a8;font-size:.82rem}
 .card:active{opacity:.9}
+.vwrap{display:flex;justify-content:center;margin-bottom:6px}.vwrap video{width:100%;max-width:420px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#140b0b}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chip{background:#1a1111;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-size:.9rem;cursor:pointer}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .focus{display:block;text-decoration:none;color:var(--text);margin:0 0 6px}.focus img,.focus .ini{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .ft{padding:14px 2px 0;display:grid;gap:6px}.fk{color:#c9a98a;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}.ft b{font-family:var(--head);font-size:1.7rem;line-height:1.1}.ft .mt{color:#c9b9a8}.go{justify-self:start;margin-top:6px;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600}
@@ -554,7 +555,7 @@ async function viewCase(id){
   if(!d||d.error||!d.case){return view('<h2>'+(d&&d.error?'Keine Verbindung':'Fall nicht gefunden')+'</h2><p class="muted">'+(d&&d.error?'Der Fall konnte nicht geladen werden. Öffne die App im Browser (Safari oder Chrome), nicht in der Dateivorschau.':'Dieser Fall existiert nicht.')+'</p><button class="primary" id="rt">Nochmal versuchen</button> <a class="btn" href="#/">Zurück</a>'),document.getElementById('rt').onclick=()=>route();}
   const c=d.case,core=d.roles.filter(r=>r.core),ext=d.roles.filter(r=>!r.core);
   const card=r=>`<div>${im(id,r.key,'pt')}<strong>${esc(r.name)}</strong> <span class="muted">${esc(r.job)}</span><div class="small muted">${esc(r.bio)}</div></div>`;
-  view(`${im(id,'cover','cv')}<div class="motto">${esc(c.motto)}</div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.setting)} · ${c.min} bis ${c.max} Spieler</p>
+  view(`<div class="vwrap"><video class="cv" autoplay muted loop playsinline preload="metadata" poster="img/${esc(id)}-poster.jpg" src="trailer/${esc(id)}.mp4" onerror="this.outerHTML='<img class=cv src=img/${esc(id)}-cover.jpg alt=>'"></video></div><div class="motto">${esc(c.motto)}</div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.setting)} · ${c.min} bis ${c.max} Spieler</p>
   <p>${esc(c.intro)}</p>
   ${GM[id]?'<p class="small muted" style="margin:12px 0">Spielleitung: <strong>'+esc(GM[id].n)+'</strong>, '+esc(GM[id].j)+'</p>':''}<button class="primary big" id="mk">Mit diesem Fall starten</button>
   <div class="sec"><h2>Die ${d.roles.length} Verdächtigen</h2><p class="small muted">Jeder am Tisch kann es gewesen sein.</p><div class="list">${d.roles.map(card).join('')}</div></div>`);
