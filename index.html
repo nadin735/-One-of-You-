@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One of You, dein Krimi-Abend mit Raumcode</title>
 <meta name="description" content="Murder Mystery für 5 bis 20 Spieler: Raum mit Code erstellen, Figuren verteilen, gemeinsam den Mörder finden.">
-<style>
+<style>@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Public Sans";src:url(fonts/publicsans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
 :root{--bg:#0b0707;--panel:#160c0c;--line:#3b1b1a;--text:#f0e7d8;--muted:#a8978a;--accent:#b3262a;--accent-d:#7d1519;--ok:#7fae8a;--warn:#d4af5a;--gold:#d4af5a;--gold-l:#f0d58a;--gold-d:#8a6a24;--red-d:#4a0b0e;
---head:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+--head:"Bodoni Moda",Georgia,serif;--body:"Public Sans",system-ui,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body)}
 a{color:var(--text)}#app{max-width:720px;margin:0 auto;padding:18px 18px 100px}
@@ -60,7 +61,7 @@ body{overflow-x:hidden}
 .kick{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#b9b6ae;margin:0 0 14px}
 .hl{font-size:clamp(2.5rem,11vw,4.6rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 .35em}
 .rot{min-height:2.4em;font-family:var(--head);font-size:1.2rem;color:#d8d4cb;margin:0 0 20px;transition:opacity .6s}.rot.f{opacity:0}
-.cta{display:grid;gap:10px}.cta .btn:not(.primary){background:rgba(18,20,21,.7)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta .btn.big{width:auto;flex:1 1 220px}.cta .btn.big.primary{flex:1.4 1 260px}.cta .btn:not(.primary){background:rgba(18,20,21,.7)}
 .sp{position:fixed;inset:0;z-index:50;background:#0a0b0c;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease,transform 1s ease;overflow:hidden}
 .sp.out{opacity:0;transform:scale(1.05);pointer-events:none}
 .sp .hs{z-index:0}.sp-in{position:relative;z-index:3;text-align:center;padding:24px;max-width:560px;width:100%}
@@ -234,6 +235,8 @@ img.pt,img.pb,img.ev,img.cv{border:0;box-shadow:none;border-radius:10px}
 /* Auflösung */
 .rv{border:1px solid var(--line);border-radius:12px;background:#140b0b;padding:18px;margin:0 0 14px;animation:rise .6s both}
 .sp.short .sp-in{animation:none}
+.hero h1{font-weight:800;letter-spacing:-.01em}
+.herobtns{display:flex!important;flex-wrap:wrap;gap:10px}.herobtns .btn.big{width:auto!important;flex:1 1 220px}.herobtns .btn.big.primary{flex:1.5 1 260px}
 </style>
 </head>
 <body>
@@ -522,7 +525,7 @@ async function viewHome(){
   <p class="kick">Murder Mystery, 5 bis 20 Spieler, ohne Login</p>
   <h1 class="hl">Einer von euch<br>war es.</h1>
   <p class="rot" id="rot2"></p>
-  <div class="stack"><a class="btn primary big" href="#/live">Schnell beitreten</a><a class="btn big" href="#/neu">Mit Freunden spielen</a></div>
+  <div class="stack herobtns"><a class="btn primary big" href="#/live">Schnell beitreten</a><a class="btn big" href="#/neu">Mit Freunden spielen</a></div>
   <div class="sub"><a href="#/beitreten">Code eingeben</a><a href="#/demo">Demo allein</a></div>
   <p class="small muted" style="margin:14px 0 0;text-align:center" id="live"></p></div></section>
   <div class="sec"><h2>Die Fälle</h2><p class="small muted" style="margin:-6px 0 14px">Ein Abend dauert etwa 25 Minuten mit Fremden, mit Freunden so lange ihr wollt.</p><div id="cases" class="cases"><p class="muted">Lade Fälle ...</p></div></div>
