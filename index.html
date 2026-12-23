@@ -568,7 +568,7 @@ function stopPoll(){if(poll){clearInterval(poll);poll=null;}lastJson='';clearTim
 async function viewHome(){
   if(!seen())showSplash();
   view(`<section class="hero grain door"><div class="hero-in">
-  <div class="dsc" aria-hidden="true"><div class="dsw"></div><div class="dsr"><img class="dsi" id="dsi" src="img/dinner-bruno.jpg" alt="" style="object-position:38% 50%"></div><div class="dsp"></div><div class="dsl"></div></div>
+  <div class="dsc" aria-hidden="true"><div class="dsw"></div><div class="dsr"><img class="dsi" id="dsi" src="img/${DOOR[doorN][0]}.jpg" alt="" style="object-position:${DOOR[doorN][1]}"></div><div class="dsp"></div><div class="dsl"></div></div>
   <div class="dtx">
   <div class="olg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#d4af5a" stroke-width="1.5"/><g fill="#e8e0d3"><circle cx="24" cy="8" r="3"/><circle cx="38.2" cy="18.4" r="3"/><circle cx="32.8" cy="35.1" r="3"/><circle cx="15.2" cy="35.1" r="3"/></g><circle cx="9.8" cy="18.4" r="3.6" fill="#b3262a"/></svg><b>One of You</b></div>
   <p class="kick">Krimispiel fürs Handy, 5 bis 20 Spieler, ohne Login</p>
@@ -604,9 +604,10 @@ async function viewHome(){
      +(foc?`<a class="focus2" href="#/fall/${esc(foc.id)}"><img alt="" data-k="poster" data-c="${esc(foc.id)}" src="img/${esc(foc.id)}-poster.jpg" onerror="imgFail(this)"><div class="ft"><span class="fk">Im Fokus</span><b>${esc(foc.title)}</b>${foc.motto?'<span class="mt">'+esc(foc.motto)+'</span>':''}<span class="go">Fall entdecken</span></div></a>`:'')
      +'<h3 class="ah">Alle Fälle</h3><div class="pgrid">'+(l.length?l.map(pc).join(''):'<p class="muted">Kein Fall für diese Größe.</p>')+'</div>';
     el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{window.__cf=+b.dataset.f;draw(list,off);});
-    const rb=document.getElementById('retry');if(rb)rb.onclick=()=>route();
+    const rb=document.getElementById('retry');if(rb)rb.onclick=again;
   };
-  if(c.error||!Array.isArray(c)){draw(OFF,true);if((window.__cr=(window.__cr||0)+1)<4)setTimeout(()=>{if(document.getElementById('retry'))route();},2500);return;}
+  const again=async()=>{const n=await rpc('alibi_list_cases');if(el.isConnected&&!n.error&&Array.isArray(n))draw(n,false);};
+  if(c.error||!Array.isArray(c)){draw(OFF,true);if((window.__cr=(window.__cr||0)+1)<4)setTimeout(()=>{if(el.isConnected)again();},2500);return;}
   draw(c,false);
 }
 async function viewLive(){
