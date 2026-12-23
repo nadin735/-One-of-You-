@@ -280,6 +280,19 @@ img.pt,img.pb,img.ev,img.cv{border:0;box-shadow:none;border-radius:10px}
 @media (max-width:820px){.hero.door{padding:30px 0 36px}.hero.door .hero-in{grid-template-columns:1fr;gap:26px}.dsc{max-width:260px}.hero.door .hl,.hero.door .rot{text-align:center}.olg{justify-content:center}.hero.door .herobtns,.hero.door .sub{justify-content:center}.mnt{justify-content:center}.hero.door #live{text-align:center!important}.akst{position:static;display:inline-block;margin:0 0 12px;transform:rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.dsc .dsl{transform:rotateY(-74deg)!important}.dsc .dsf,.dsc .dsp{opacity:1!important}}
 .lon{color:var(--gold-l);text-decoration:underline;text-underline-offset:4px}#lang span:not(.lon){opacity:.55}dialog.ask{max-width:min(420px,calc(100vw - 32px));background:#17100f;color:var(--text);border:1px solid var(--gold-d);border-radius:6px;padding:20px}dialog.ask::backdrop{background:rgba(0,0,0,.7)}.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.rc{display:flex;flex-direction:column;gap:4px;min-width:0}.rc img,.rc .ini{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:4px;float:none;margin:0 0 4px}.rc .ini{display:flex;align-items:center;justify-content:center;font-size:2rem;border:1px solid var(--line)}.rc select{width:100%}
+
+/* Tuer zeigt die Tatorte */
+.hero.door{background:#1a0d0f url(img/dinner-cover.jpg) center/cover}
+.hero.door::after{background:linear-gradient(90deg,rgba(18,8,10,.55),rgba(18,8,10,.88) 45%,rgba(18,8,10,.8))}
+.dsc .dsr{background:#2a1210}
+.dsc .dsr::after{background:none;box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.dsc .dsi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:dsi 27s infinite}
+.dsc .dsi:nth-child(1){opacity:1;animation-delay:-1.5s}.dsc .dsi:nth-child(2){animation-delay:-19.5s}.dsc .dsi:nth-child(3){animation-delay:-10.5s}
+@keyframes dsi{0%,30%{opacity:1}37%,93%{opacity:0}100%{opacity:1}}
+.dsc .dsl{animation:dooropen 9s cubic-bezier(.6,0,.3,1) infinite;animation-delay:-3.5s;transform:rotateY(-80deg);background:#3a1a1c;box-shadow:inset 0 0 0 10px #3a1a1c,inset 0 0 0 11px #6a3335}
+.dsc .dsp{animation-duration:9s;animation-delay:-3.5s}
+@keyframes dooropen{0%,4%{transform:rotateY(0)}16%,88%{transform:rotateY(-80deg)}100%{transform:rotateY(0)}}
+@media (prefers-reduced-motion:reduce){.dsc .dsl,.dsc .dsi{animation:none}}
 </style>
 </head>
 <body>
@@ -397,7 +410,7 @@ const Music=(()=>{
 
 /* ===== Start-Inszenierung ===== */
 const CASE_IDS=['vorhang','yacht','dorffest','hochzeit','skihuette','startup','dinner','klassentreffen'];
-const LINES=LANG==='en'?['One of you did it.','Everyone lies. Only one has to.','Your alibi holds. Hopefully.','Up to 20 suspects. One evening.']:['Einer von euch war es.','Alle lügen. Nur einer muss.','Dein Alibi hält. Hoffentlich.','Bis zu 20 Verdächtige. Ein Abend.'];
+const LINES=LANG==='en'?['Everyone lies. Only one has to.','Your alibi holds. Hopefully.','Up to 20 suspects. One evening.']:['Alle lügen. Nur einer muss.','Dein Alibi hält. Hoffentlich.','Bis zu 20 Verdächtige. Ein Abend.'];
 let COVERS=null;
 function loadCovers(){if(!COVERS)COVERS=Promise.all(CASE_IDS.map(id=>new Promise(r=>{const i=new Image();i.onload=()=>r('img/'+id+'-cover.jpg');i.onerror=()=>r(null);i.src='img/'+id+'-cover.jpg';}))).then(a=>a.filter(Boolean));return COVERS;}
 function slides(el,urls){
@@ -569,7 +582,7 @@ function stopPoll(){if(poll){clearInterval(poll);poll=null;}lastJson='';clearTim
 async function viewHome(){
   if(!seen())showSplash();
   view(`<section class="hero grain door"><div class="hero-in">
-  <div class="dsc" aria-hidden="true"><div class="dsw"></div><div class="dsr"><svg class="dsf" viewBox="0 0 120 400" aria-hidden="true"><path d="M40 46C37 18 52 9 60 9C68 9 83 18 80 46C72 41 48 41 40 46Z"/><path d="M35 48C48 43 72 43 85 48C72 52 48 52 35 48Z"/><path d="M55 50h10v12h-10z"/><path d="M44 62C50 57 70 57 76 62C83 68 85 76 82 92C80 122 77 142 80 172C85 232 92 290 97 332L23 332C28 290 35 232 40 172C43 142 40 122 38 92C35 76 37 68 44 62Z"/><path d="M38 72C33 100 30 160 30 200L27 212C27 217 36 218 39 212L42 165C43 130 44 100 45 78Z"/><path d="M82 72C87 100 90 160 90 200L93 212C93 217 84 218 81 212L78 165C77 130 76 100 75 78Z"/><path d="M49 330h8l-1 56h-6zM63 330h8l1 56h-6z"/><path d="M45 385h11l-1 7H42zM64 385h11l3 7H65z"/></svg></div><div class="dsp"></div><div class="dsl"></div></div>
+  <div class="dsc" aria-hidden="true"><div class="dsw"></div><div class="dsr"><img class="dsi" src="img/hochzeit-scene.jpg" alt=""><img class="dsi" src="img/dorffest-scene.jpg" alt=""><img class="dsi" src="img/dinner-scene.jpg" alt=""></div><div class="dsp"></div><div class="dsl"></div></div>
   <div class="dtx">
   <div class="olg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#d4af5a" stroke-width="1.5"/><g fill="#e8e0d3"><circle cx="24" cy="8" r="3"/><circle cx="38.2" cy="18.4" r="3"/><circle cx="32.8" cy="35.1" r="3"/><circle cx="15.2" cy="35.1" r="3"/></g><circle cx="9.8" cy="18.4" r="3.6" fill="#b3262a"/></svg><b>One of You</b></div>
   <p class="kick">Murder Mystery, 5 bis 20 Spieler, ohne Login</p>
